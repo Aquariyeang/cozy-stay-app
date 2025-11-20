@@ -3,7 +3,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cozy_stay/data/models/carousel_model.dart';
 import 'package:flutter/cupertino.dart';
 
-import '../../../../utils/extensions/size_ext.dart';
+import '../../../../core/utils/extensions/size_ext.dart';
 
 class CarouselWidget extends StatelessWidget {
   CarouselWidget({super.key, required this.data});

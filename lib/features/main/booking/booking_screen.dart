@@ -1,7 +1,8 @@
 import 'package:cozy_stay/features/main/booking/nav_screens/list_completed_bookings_screen.dart';
 import 'package:cozy_stay/features/main/booking/widgets/booking_tab_bar.dart';
-import 'package:cozy_stay/utils/helpers/size_calculator.dart';
 import 'package:flutter/material.dart';
+
+import '../../../core/utils/helpers/size_calculator.dart';
 
 class BookingScreen extends StatelessWidget {
   BookingScreen({super.key});

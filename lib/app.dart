@@ -1,10 +1,11 @@
 import 'package:cozy_stay/features/main/main_binding.dart';
 import 'package:cozy_stay/routes/app_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
-import 'package:cozy_stay/utils/theme/theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'core/utils/theme/theme.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

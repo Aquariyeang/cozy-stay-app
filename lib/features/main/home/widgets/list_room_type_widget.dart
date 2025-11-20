@@ -1,10 +1,10 @@
-import 'package:cozy_stay/common/widgets/spacing/spacing.dart';
 import 'package:cozy_stay/data/models/category_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../utils/constants/colors.dart';
-import '../../../../utils/extensions/text_theme_ext.dart';
+import '../../../../core/utils/constants/colors.dart';
+import '../../../../core/utils/extensions/text_theme_ext.dart';
+import '../../../../core/widgets/spacing/spacing.dart';
 
 class ListRoomTypeWidget extends StatelessWidget {
   ListRoomTypeWidget({super.key, required this.data});

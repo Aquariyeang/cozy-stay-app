@@ -1,0 +1,46 @@
+import 'package:flutter/cupertino.dart';
+
+class CommonSize {
+  static double xs = 3;
+  static double sm = 5;
+  static double md = 8;
+  static double lg = 12;
+  static double xl = 18;
+}
+
+class Radius {
+  static double smRadius = 5;
+  static double mdRadius = 8;
+  static double lgRadius = 12;
+  static double xlRadius = 16;
+  static double xl2Radius = 25;
+}
+
+class Padding {
+  static EdgeInsets xsPadding = EdgeInsets.all(3);
+  static EdgeInsets smPadding = EdgeInsets.all(6);
+  static EdgeInsets mdPadding = EdgeInsets.all(8);
+  static EdgeInsets lgPadding = EdgeInsets.all(12);
+  static EdgeInsets xlPadding = EdgeInsets.all(16);
+  static EdgeInsets xxlPadding = EdgeInsets.all(25);
+
+  static EdgeInsets defaultXPadding = EdgeInsets.symmetric(horizontal: 12);
+}
+
+class IconSize {
+  static const double verySmall = 12.0;
+  static const double small = 16.0;
+  static const double semiNormal = 20.0;
+  static const double normal = 24.0;
+  static const double semiBig = 30.0;
+  static const double big = 40.0;
+  static const double doubleBig = 50.0;
+  static const double iconToolbar = 50.0;
+  static const double chat_profile = 55.0;
+  static const double chat_small_icon = 35.0;
+  static const double logo = 160.0;
+  static const double baseData = 120.0;
+  static const double finalizeIcon = 100.0;
+  static const double userProfile = 70.0;
+  static const double settingUserProfile = 70.0;
+}

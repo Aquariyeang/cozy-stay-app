@@ -1,11 +1,11 @@
 import 'package:animated_segmented_tab_control/animated_segmented_tab_control.dart';
-import 'package:cozy_stay/utils/extensions/size_ext.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import '../../../../utils/constants/colors.dart';
-import '../../../../utils/constants/images.dart';
-import '../../../../utils/extensions/text_theme_ext.dart';
-import '../../../../utils/helpers/size_calculator.dart';
+
+import '../../../../core/utils/constants/colors.dart';
+import '../../../../core/utils/constants/images.dart';
+import '../../../../core/utils/extensions/size_ext.dart';
+import '../../../../core/utils/extensions/text_theme_ext.dart';
+import '../../../../core/utils/helpers/size_calculator.dart';
 
 class MyBookingTabBar extends StatelessWidget implements PreferredSizeWidget {
   MyBookingTabBar({super.key});
@@ -27,7 +27,7 @@ class MyBookingTabBar extends StatelessWidget implements PreferredSizeWidget {
             tabPadding: EdgeInsets.all(5),
             height: 50.scale(context),
             barDecoration: BoxDecoration(
-              color: Colors.white,
+              color: MyColor.white,
               borderRadius: BorderRadius.circular(12),
             ),
 

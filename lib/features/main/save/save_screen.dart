@@ -1,6 +1,7 @@
-import 'package:cozy_stay/utils/extensions/text_theme_ext.dart';
 import 'package:flutter/cupertino.dart';
-import '../../../common/widgets/templates/primary_layout.dart';
+
+import '../../../core/utils/extensions/text_theme_ext.dart';
+import '../../../core/widgets/templates/primary_layout.dart';
 
 class SaveScreen extends StatelessWidget {
   const SaveScreen({super.key});

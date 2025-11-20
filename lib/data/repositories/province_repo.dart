@@ -1,6 +1,5 @@
-import 'package:cozy_stay/data/models/province_model.dart';
-import 'package:cozy_stay/utils/constants/api_routes.dart';
-
+import '../../core/utils/constants/api_routes.dart';
+import '../models/province_model.dart';
 import '../services/dio_client.dart';
 
 class ProvinceRepo {

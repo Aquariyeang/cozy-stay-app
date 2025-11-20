@@ -1,6 +1,6 @@
 import 'package:cozy_stay/data/models/category_model.dart';
-import 'package:cozy_stay/utils/constants/api_routes.dart';
 
+import '../../core/utils/constants/api_routes.dart';
 import '../services/dio_client.dart';
 
 class CategoryRepo {

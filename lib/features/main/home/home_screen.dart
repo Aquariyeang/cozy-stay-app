@@ -1,16 +1,17 @@
-import 'package:cozy_stay/common/widgets/appbars/main_appbar.dart';
 import 'package:cozy_stay/features/main/home/controllers/category_controller.dart';
 import 'package:cozy_stay/features/main/home/controllers/province_controller.dart';
 import 'package:cozy_stay/features/main/home/widgets/carousel_widget.dart';
 import 'package:cozy_stay/features/main/home/widgets/list_room_type_widget.dart';
 import 'package:cozy_stay/features/main/home/widgets/province_grid_widget.dart';
-import 'package:cozy_stay/utils/constants/images.dart';
-import 'package:cozy_stay/utils/extensions/text_theme_ext.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import '../../../common/widgets/spacing/spacing.dart';
-import '../../../utils/theme/theme_controller.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import '../../../core/utils/constants/images.dart';
+import '../../../core/utils/extensions/text_theme_ext.dart';
+import '../../../core/widgets/appbars/main_appbar.dart';
+import '../../../core/widgets/spacing/spacing.dart';
 import 'controllers/carousel_controller.dart';
 
 class HomeScreen extends StatelessWidget {
