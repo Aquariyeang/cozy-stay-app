@@ -1,14 +1,16 @@
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/widgets/shimmer/shimmer_widget.dart';
-import 'package:cozy_stay/features/list_hotels/list_hotel_controller.dart';
-import 'package:cozy_stay/features/list_hotels/widgets/list_hotel_shimmer.dart';
+import 'package:cozy_stay/features/list_hotels/controllers/list_hotel_controller.dart';
+import 'package:cozy_stay/features/list_hotels/presentation/widgets/list_hotel_shimmer.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import '../../core/utils/constants/enum.dart';
-import '../../core/utils/extensions/text_theme_ext.dart';
-import '../../core/widgets/appbars/sliver_image_app_bar.dart';
-import '../../core/widgets/images/rounded_image.dart';
-import '../../core/widgets/spacing/spacing.dart';
+import '../../../../core/utils/constants/enum.dart';
+import '../../../../core/utils/extensions/text_theme_ext.dart';
+import '../../../../core/widgets/appbars/sliver_image_app_bar.dart';
+import '../../../../core/widgets/images/rounded_image.dart';
+import '../../../../core/widgets/spacing/spacing.dart';
 
 class ListHotelScreen extends StatefulWidget {
   ListHotelScreen({super.key});
@@ -67,7 +69,7 @@ class _ListHotelScreenState extends State<ListHotelScreen> {
                     itemBuilder: (context, index) {
                       final data = controller.hotelInfo[index];
                       return Padding(
-                        padding: EdgeInsetsGeometry.all(12),
+                        padding: PaddingCustom.lgPadding,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

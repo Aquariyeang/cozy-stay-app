@@ -1,9 +1,9 @@
-import 'package:cozy_stay/data/models/carousel_model.dart';
+import 'package:cozy_stay/features/home/data/models/carousel_model.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 
-import '../../core/utils/constants/api_routes.dart';
-import '../services/dio_client.dart';
+import '../../../../core/utils/constants/api_routes.dart';
+import '../../../../data/services/dio_client.dart';
 
 class CarouselRepo {
   final dioClient = DioClient();

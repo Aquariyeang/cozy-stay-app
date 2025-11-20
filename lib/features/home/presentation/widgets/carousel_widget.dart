@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:cozy_stay/data/models/carousel_model.dart';
+import 'package:cozy_stay/features/home/data/models/carousel_model.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../../../core/utils/extensions/size_ext.dart';

@@ -1,4 +1,4 @@
-import 'package:cozy_stay/data/models/category_model.dart';
+import 'package:cozy_stay/features/home/data/models/category_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 

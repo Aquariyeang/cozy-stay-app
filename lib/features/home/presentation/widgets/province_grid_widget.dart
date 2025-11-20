@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cozy_stay/features/main/home/controllers/province_controller.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +8,7 @@ import 'package:get/get_core/src/get_main.dart';
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/extensions/size_ext.dart';
 import '../../../../core/utils/extensions/text_theme_ext.dart';
+import '../../controllers/province_controller.dart';
 
 class ProvinceGridWidget extends StatelessWidget {
   ProvinceGridWidget({super.key, required this.controller});

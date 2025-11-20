@@ -8,7 +8,7 @@ class CommonSize {
   static double xl = 18;
 }
 
-class Radius {
+class RadiusCustom {
   static double smRadius = 5;
   static double mdRadius = 8;
   static double lgRadius = 12;
@@ -16,7 +16,7 @@ class Radius {
   static double xl2Radius = 25;
 }
 
-class Padding {
+class PaddingCustom {
   static EdgeInsets xsPadding = EdgeInsets.all(3);
   static EdgeInsets smPadding = EdgeInsets.all(6);
   static EdgeInsets mdPadding = EdgeInsets.all(8);

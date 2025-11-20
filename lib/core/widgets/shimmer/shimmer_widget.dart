@@ -26,7 +26,7 @@ class ShimmerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: MyColor.grey1,
+      baseColor: MyColor.grey2,
       highlightColor: MyColor.cloud,
       child: Container(
         width: width,

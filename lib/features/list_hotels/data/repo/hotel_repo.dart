@@ -1,7 +1,6 @@
-import 'package:cozy_stay/data/models/hotel_model.dart';
-
-import '../../core/utils/constants/api_routes.dart';
-import '../services/dio_client.dart';
+import '../../../../core/utils/constants/api_routes.dart';
+import '../../../../data/services/dio_client.dart';
+import '../models/hotel_model.dart';
 
 class HotelRepo {
   final dioClient = DioClient();

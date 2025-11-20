@@ -1,6 +1,6 @@
-import '../../core/utils/constants/api_routes.dart';
+import '../../../../core/utils/constants/api_routes.dart';
 import '../models/province_model.dart';
-import '../services/dio_client.dart';
+import '../../../../data/services/dio_client.dart';
 
 class ProvinceRepo {
   final dioClient = DioClient();

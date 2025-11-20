@@ -1,7 +1,8 @@
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/widgets/shimmer/shimmer_widget.dart';
 import 'package:flutter/material.dart';
 
-import '../../../core/widgets/spacing/spacing.dart';
+import '../../../../core/widgets/spacing/spacing.dart';
 
 class ListHotelShimmerWidget extends StatelessWidget {
   const ListHotelShimmerWidget({super.key});
@@ -9,7 +10,7 @@ class ListHotelShimmerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsetsGeometry.all(12),
+      padding: PaddingCustom.lgPadding,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -22,6 +23,8 @@ class ListHotelShimmerWidget extends StatelessWidget {
               ShimmerWidget(height: 20, width: 100, radius: 5),
               SpaceY(),
               ShimmerWidget(height: 20, width: 200, radius: 5),
+              SpaceY(),
+              ShimmerWidget(height: 20, width: 130, radius: 5),
             ],
           ),
         ],

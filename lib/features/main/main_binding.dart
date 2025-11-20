@@ -1,8 +1,8 @@
-import 'package:cozy_stay/features/main/home/controllers/carousel_controller.dart';
-import 'package:cozy_stay/features/main/home/controllers/category_controller.dart';
-import 'package:cozy_stay/features/main/home/controllers/province_controller.dart';
 import 'package:get/get.dart';
 
+import '../home/controllers/carousel_controller.dart';
+import '../home/controllers/category_controller.dart';
+import '../home/controllers/province_controller.dart';
 import 'main_controller.dart';
 
 class MainBinding extends Bindings {
