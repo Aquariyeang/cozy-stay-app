@@ -1,47 +1,27 @@
-class ProvinceModel {
-  bool success;
-  String message;
-  List<ProvinceData> data;
+import '../../../../core/utils/models/pagination_model.dart';
+import '../../domain/entities/province_entity.dart';
 
-  ProvinceModel({
-    required this.success,
-    required this.message,
-    required this.data,
-  });
+class ProvinceDataModel extends ProvinceDataEntity {
+  ProvinceDataModel({required super.provinces, required super.pagination});
+  factory ProvinceDataModel.fromJson(Map<String, dynamic> json) {
+    final provinceList = (json['data'] as List)
+        .map((item) => ProvinceModel.fromJson(item))
+        .toList();
 
-  factory ProvinceModel.fromJson(Map<String, dynamic> json) {
-    return ProvinceModel(
-      success: json['success'].toString().toLowerCase() == 'true',
-      message: json['message'] ?? '',
-      data:
-          (json['data'] as List<dynamic>?)
-              ?.map((e) => ProvinceData.fromJson(e))
-              .toList() ??
-          [],
-    );
-  }
+    final pagination = PaginationModel.fromJson(json['pagination']);
 
-  Map<String, dynamic> toJson() {
-    return {
-      'success': success,
-      'message': message,
-      'data': data.map((e) => e.toJson()).toList(),
-    };
+    return ProvinceDataModel(provinces: provinceList, pagination: pagination);
   }
 }
 
-class ProvinceData {
-  int id;
-  String name;
-  String image;
+class ProvinceModel extends ProvinceEntity {
+  ProvinceModel({required super.id, required super.name, required super.image});
 
-  ProvinceData({required this.id, required this.name, required this.image});
-
-  factory ProvinceData.fromJson(Map<String, dynamic> json) {
-    return ProvinceData(
-      id: json['id'] ?? 0,
-      name: json['name'] ?? '',
-      image: json['image'] ?? '',
+  factory ProvinceModel.fromJson(Map<String, dynamic> json) {
+    return ProvinceModel(
+      id: json['id'],
+      name: json['name'],
+      image: json['image'],
     );
   }
 

@@ -20,6 +20,7 @@ class SliverImageAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     required this.imageAsset,
     required this.imageType,
+    required this.navID,
   });
   bool applyEdge;
   String imageAsset;
@@ -27,13 +28,14 @@ class SliverImageAppBar extends StatelessWidget implements PreferredSizeWidget {
   final BoxFit? fit;
   final String? image;
   String? title;
+  int navID;
 
   @override
   Widget build(BuildContext context) {
     return SliverAppBar(
       leading: IconButton(
         onPressed: () {
-          Get.back();
+          Get.back(id: navID);
         },
         icon: SvgPicture.asset(MyImageAsset.backIcon),
       ),

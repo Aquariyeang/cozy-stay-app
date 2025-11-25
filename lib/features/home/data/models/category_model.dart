@@ -1,45 +1,21 @@
-class CategoryModel {
-  bool? success;
-  String? message;
-  List<CategoryData>? data;
+import '../../domain/entities/category_entity.dart';
 
-  CategoryModel({this.success, this.message, this.data});
+class CategoryModel extends CategoryEntity {
+  CategoryModel({
+    required super.id,
+    required super.name,
+    required super.icon,
+    required super.createdAt,
+    required super.updatedAt,
+  });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
     return CategoryModel(
-      success: json['success'] as bool?,
-      message: json['message'] as String?,
-      data: (json['data'] as List<dynamic>?)
-          ?.map((e) => CategoryData.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'success': success,
-      'message': message,
-      'data': data?.map((e) => e.toJson()).toList(),
-    };
-  }
-}
-
-class CategoryData {
-  int? id;
-  String? name;
-  String? icon;
-  String? createdAt;
-  String? updatedAt;
-
-  CategoryData({this.id, this.name, this.icon, this.createdAt, this.updatedAt});
-
-  factory CategoryData.fromJson(Map<String, dynamic> json) {
-    return CategoryData(
-      id: json['id'] as int?,
-      name: json['name'] as String?,
-      icon: json['icon'] as String?,
-      createdAt: json['created_at'] as String?,
-      updatedAt: json['updated_at'] as String?,
+      id: json['id'] ?? 0,
+      name: json['name'] ?? "",
+      icon: json['icon'] ?? "",
+      createdAt: DateTime.parse(json['created_at']),
+      updatedAt: DateTime.parse(json['updated_at']),
     );
   }
 
@@ -48,8 +24,8 @@ class CategoryData {
       'id': id,
       'name': name,
       'icon': icon,
-      'created_at': createdAt,
-      'updated_at': updatedAt,
+      'created_at': createdAt.toIso8601String(),
+      'updated_at': updatedAt.toIso8601String(),
     };
   }
 }

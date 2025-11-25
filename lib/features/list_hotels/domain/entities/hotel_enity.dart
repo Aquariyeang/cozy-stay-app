@@ -1,0 +1,27 @@
+import 'hotel_image_entity.dart';
+
+class HotelEntity {
+  final int id;
+  final String name;
+  final String address;
+  final String phoneNumber;
+  final String latitude;
+  final String longitude;
+  final int provinceId;
+  final int userId;
+  final String? description;
+  final List<HotelImageEntity> hotelImages;
+
+  HotelEntity({
+    required this.id,
+    required this.name,
+    required this.address,
+    required this.phoneNumber,
+    required this.latitude,
+    required this.longitude,
+    required this.provinceId,
+    required this.userId,
+    this.description,
+    required this.hotelImages,
+  });
+}

@@ -11,6 +11,7 @@ class MyImageAsset {
   static String profileBold = "assets/icons/user_bold.svg";
   static String filterIcon = "assets/icons/filter.svg";
   static String backIcon = "assets/icons/BackIcon.svg";
+  static String emptyCat = "assets/images/common_images/empty.png";
 }
 
 class TemporaryIcon {

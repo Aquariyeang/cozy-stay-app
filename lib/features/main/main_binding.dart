@@ -1,16 +1,11 @@
 import 'package:get/get.dart';
-
-import '../home/controllers/carousel_controller.dart';
-import '../home/controllers/category_controller.dart';
-import '../home/controllers/province_controller.dart';
+import '../../core/utils/network/dio.dart';
 import 'main_controller.dart';
 
 class MainBinding extends Bindings {
   @override
   void dependencies() {
+    Get.put(DioClientService());
     Get.put(MainController());
-    Get.put(MCarouselController());
-    Get.put(ProvinceController());
-    Get.put(CategoryController());
   }
 }
