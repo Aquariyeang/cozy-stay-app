@@ -32,14 +32,16 @@ class HomeDataSource {
     }
   }
 
-  Future<List<ProvinceModel>> getProvincesList({
+  Future<ProvinceDataModel> getProvincesList({
     int page = 1,
-    int? limit,
+    int limit = DioClientService.limit,
   }) async {
     try {
-      final response = await dioClientService.dio.get(ApiRoute.getAllProvinces);
-      List<dynamic> list = response.data['data']['data'];
-      return list.map((e) => ProvinceModel.fromJson(e)).toList();
+      final response = await dioClientService.dio.get(
+        ApiRoute.getAllProvinces,
+        queryParameters: {'page': page, 'limit': DioClientService.limit},
+      );
+      return ProvinceDataModel.fromJson(response.data['data']);
     } catch (e) {
       throw Exception(e);
     }

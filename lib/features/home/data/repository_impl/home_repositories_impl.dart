@@ -15,10 +15,7 @@ class HomeRepositoryImpl implements HomeRepository {
   }
 
   @override
-  Future<List<ProvinceEntity>> getProvincesList({
-    int page = 1,
-    int limit = 10,
-  }) {
+  Future<ProvinceDataEntity> getProvincesList({int page = 1, int limit = 10}) {
     return _homeDataSource.getProvincesList(page: page, limit: limit);
   }
 

@@ -6,5 +6,5 @@ import '../entities/province_entity.dart';
 abstract class HomeRepository {
   Future<List<CarouselEntity>> getCarousel();
   Future<List<CategoryEntity>> getCategoryList();
-  Future<List<ProvinceEntity>> getProvincesList({int page, int limit});
+  Future<ProvinceDataEntity> getProvincesList({int page, int limit});
 }

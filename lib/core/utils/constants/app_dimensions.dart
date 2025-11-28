@@ -44,3 +44,11 @@ class IconSize {
   static const double userProfile = 70.0;
   static const double settingUserProfile = 70.0;
 }
+
+class CustomSizing {
+  static double hotelCoverHeight = 170;
+}
+
+class CustomSpacing {
+  static const double gridSpacing = 8;
+}

@@ -20,7 +20,7 @@ class HotelCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: PaddingCustom.lgPadding,
+        padding: EdgeInsets.symmetric(vertical: CommonSize.md),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

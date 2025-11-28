@@ -1,4 +1,7 @@
+import 'package:cozy_stay/core/utils/constants/images.dart';
+import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -13,9 +16,10 @@ import 'list_hotel_shimmer.dart';
 class ListHotelWidget extends StatelessWidget {
   ListHotelWidget({super.key, required this.controller});
   ListHotelController controller;
-
   @override
   Widget build(BuildContext context) {
+    String cover = MyImageAsset.placeHolderImage;
+    String profile = MyImageAsset.placeHolderImage;
     return Obx(() {
       if (controller.isLoading.value) {
         return ListHotelShimmerWidget();
@@ -27,6 +31,7 @@ class ListHotelWidget extends StatelessWidget {
             )
           : ListView.builder(
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: NeverScrollableScrollPhysics(),
               itemCount: controller.hotelList.length,
               itemBuilder: (context, index) {
@@ -34,13 +39,23 @@ class ListHotelWidget extends StatelessWidget {
                 return HotelCard(
                   data: data,
                   onTap: () {
-                    final coverImage = data.hotelImages
-                        .where((e) => e.imageType == 'cover')
-                        .first
-                        .imageUrl;
+                    for (var image in data.hotelImages) {
+                      if (image.imageType == 'cover') {
+                        cover = image.imageUrl;
+                      }
+                      if (image.imageType == 'profile') {
+                        profile = image.imageUrl;
+                      }
+                    }
                     Get.toNamed(
                       MyRoute.hotelDetail,
-                      arguments: {'id': data.id, 'hotel_image': coverImage},
+                      id: MyNavIDs.home,
+                      arguments: {
+                        'id': data.id,
+                        'hotelCover': cover,
+                        'hotelProfile': profile,
+                        'hotelName': data.name,
+                      },
                     );
                   },
                 );

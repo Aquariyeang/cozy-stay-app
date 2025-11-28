@@ -6,8 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/default_route.dart';
+import '../core/bindings/hotel_detail_binding.dart';
 import '../features/home/presentation/page/home_page.dart';
-import '../features/hotel_detail/presentation/screen/hotel_detail_screen.dart';
+import '../features/hotel_detail/presentation/page/hotel_detail_screen.dart';
 import '../features/list_hotels/presentation/page/list_hotel_page.dart';
 
 class HomeRoutes extends StatelessWidget {
@@ -42,7 +43,22 @@ class HomeRoutes extends StatelessWidget {
             {
               return GetPageRoute(
                 settings: settings,
-                page: () => HotelDetailPage(),
+                binding: HotelDetailBinding(
+                  hotelId: settings.arguments is Map
+                      ? (settings.arguments as Map)['id']
+                      : 0,
+                ),
+                page: () => HotelDetailPage(
+                  cover: settings.arguments is Map
+                      ? (settings.arguments as Map)['hotelCover']
+                      : '',
+                  profile: settings.arguments is Map
+                      ? (settings.arguments as Map)['hotelProfile']
+                      : '',
+                  hotelName: settings.arguments is Map
+                      ? (settings.arguments as Map)['hotelName']
+                      : '',
+                ),
               );
             }
         }

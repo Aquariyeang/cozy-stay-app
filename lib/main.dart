@@ -1,14 +1,21 @@
 import 'package:cozy_stay/app.dart';
+import 'package:cozy_stay/core/utils/network/dio.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get_storage/get_storage.dart';
 
 import 'core/utils/theme/theme_controller.dart';
+import 'features/hotel_detail/data/data_source/hotel_detail_data_source.dart';
 
 void main() async {
+  await dotenv.load(fileName: ".env");
+  Get.put(DioClientService());
+  final test = HotelDetailDataSource(Get.find<DioClientService>());
+  print("main function running");
   await GetStorage.init();
   Get.put(ThemeController());
   runApp(MyApp());

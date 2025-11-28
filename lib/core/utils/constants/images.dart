@@ -12,6 +12,8 @@ class MyImageAsset {
   static String filterIcon = "assets/icons/filter.svg";
   static String backIcon = "assets/icons/BackIcon.svg";
   static String emptyCat = "assets/images/common_images/empty.png";
+  static String placeHolderImage =
+      "https://imgs.search.brave.com/Rp_q1FGkE2mQ5yApmJ4NRgHo77BQ3eY0bLQYLGfdcrA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wbGFj/ZWhvbGRpdC5jb20v/NjAweDQwMA";
 }
 
 class TemporaryIcon {

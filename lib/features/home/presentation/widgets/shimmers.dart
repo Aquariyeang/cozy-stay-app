@@ -40,18 +40,23 @@ class ProvinceCardShimmer extends StatelessWidget {
   const ProvinceCardShimmer({super.key});
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        crossAxisCount: 2,
+    return SliverPadding(
+      padding: PaddingCustom.defaultXPadding,
+      sliver: SliverGrid.builder(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+        ),
+
+        itemCount: 4,
+        itemBuilder: (context, index) {
+          return ShimmerWidget(
+            radius: RadiusCustom.mdRadius,
+            width: double.infinity,
+          );
+        },
       ),
-      itemCount: 6,
-      itemBuilder: (context, index) {
-        return ShimmerWidget();
-      },
     );
   }
 }

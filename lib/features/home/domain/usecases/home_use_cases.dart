@@ -16,10 +16,7 @@ class HomeUseCase {
     return _homeRepository.getCategoryList();
   }
 
-  Future<List<ProvinceEntity>> getProvincesList({
-    int page = 1,
-    int limit = 10,
-  }) {
+  Future<ProvinceDataEntity> getProvincesList({int page = 1, int limit = 10}) {
     return _homeRepository.getProvincesList(page: page, limit: limit);
   }
 }

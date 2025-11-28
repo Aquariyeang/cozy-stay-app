@@ -48,7 +48,7 @@ class MyTextTheme {
     ),
     bodyMedium: TextStyle(
       fontSize: 14.scaleFont(context),
-      fontWeight: FontWeight.normal,
+      fontWeight: FontWeight.w500,
       color: MyColor.dark4,
     ),
     bodySmall: TextStyle(

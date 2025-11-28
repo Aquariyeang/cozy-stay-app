@@ -1,10 +1,11 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class DioClientService {
   DioClientService._internal() {
     dio = Dio(
       BaseOptions(
-        baseUrl: "http://192.168.20.46/api",
+        baseUrl: dotenv.env['API_BASE_URL'].toString(),
         connectTimeout: const Duration(seconds: 20),
         receiveTimeout: const Duration(seconds: 20),
       ),
@@ -12,6 +13,7 @@ class DioClientService {
   }
 
   static final DioClientService _instance = DioClientService._internal();
+  static const int limit = 5;
 
   factory DioClientService() => _instance;
 
