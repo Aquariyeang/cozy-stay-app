@@ -24,6 +24,18 @@ class PaddingCustom {
   static EdgeInsets xlPadding = EdgeInsets.all(16);
   static EdgeInsets xxlPadding = EdgeInsets.all(25);
 
+  static EdgeInsets lgButtonPadding = EdgeInsets.symmetric(
+    vertical: 16,
+    horizontal: 20,
+  );
+  static EdgeInsets mdButtonPadding = EdgeInsets.symmetric(
+    vertical: 12,
+    horizontal: 16,
+  );
+  static EdgeInsets smButtonPadding = EdgeInsets.symmetric(
+    vertical: 8,
+    horizontal: 12,
+  );
   static EdgeInsets defaultXPadding = EdgeInsets.symmetric(horizontal: 12);
 }
 

@@ -1,4 +1,4 @@
-import 'package:cozy_stay/features/list_hotels/domain/entities/hotel_enity.dart';
+import '../../../../core/utils/entities/hotel_entity.dart';
 
 abstract class ListHotelRepository {
   Future<List<HotelEntity>> getHotelsList(int id, {int page, int limit});

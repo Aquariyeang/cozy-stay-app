@@ -49,6 +49,7 @@ dependencies:
   shimmer: ^3.0.0
   flutter_dotenv: ^6.0.0
   flutter_staggered_grid_view: ^0.7.0
+  lottie: ^3.3.2
 
 
 dev_dependencies:
@@ -78,6 +79,7 @@ flutter:
     - assets/images/common_images/
     - assets/icons/
     - assets/images/logo/
+    - assets/lotties/
     - .env
 
   # An image asset can refer to one or more resolution-specific "variants", see

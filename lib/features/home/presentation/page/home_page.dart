@@ -20,7 +20,6 @@ import '../controllers/category_controller.dart';
 import '../controllers/province_controller.dart';
 import '../widgets/carousel_widget.dart';
 import '../widgets/list_room_type_widget.dart';
-import '../widgets/shimmers.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});

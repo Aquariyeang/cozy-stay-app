@@ -2,12 +2,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:cozy_stay/core/widgets/shimmer/shimmer_widget.dart';
-import 'package:cozy_stay/features/home/presentation/widgets/province_card.dart';
-import 'package:cozy_stay/features/home/presentation/widgets/shimmers.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../core/widgets/cards/province_card.dart';
+import '../../../../core/widgets/cards/province_card.dart';
+import '../../../../core/widgets/cards/province_card.dart';
+import '../../../../core/widgets/shimmer/province_card_shimmer.dart';
 import '../controllers/province_controller.dart';
 
 class SliverProvinceGridWidget extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:cozy_stay/features/list_hotels/domain/repositories/list_hotel_repository.dart';
 
-import '../entities/hotel_enity.dart';
+import '../../../../core/utils/entities/hotel_entity.dart';
 
 class ListHotelUseCase {
   final ListHotelRepository repository;

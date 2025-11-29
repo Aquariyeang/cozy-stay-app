@@ -1,12 +1,12 @@
-class HotelImageEntity {
+class ImageEntity {
   final int id;
-  final int hotelId;
+  final int roomTypeId;
   final String imageUrl;
   final String imageType;
 
-  HotelImageEntity({
+  ImageEntity({
     required this.id,
-    required this.hotelId,
+    required this.roomTypeId,
     required this.imageUrl,
     required this.imageType,
   });

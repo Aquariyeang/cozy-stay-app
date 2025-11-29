@@ -1,4 +1,4 @@
-import 'hotel_image_entity.dart';
+import 'package:cozy_stay/core/utils/entities/image_entity.dart';
 
 class HotelEntity {
   final int id;
@@ -10,8 +10,7 @@ class HotelEntity {
   final int provinceId;
   final int userId;
   final String? description;
-  final List<HotelImageEntity> hotelImages;
-
+  final List<ImageEntity> hotelImages;
   HotelEntity({
     required this.id,
     required this.name,

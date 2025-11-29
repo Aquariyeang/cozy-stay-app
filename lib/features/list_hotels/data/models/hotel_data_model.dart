@@ -1,6 +1,6 @@
+import '../../../../core/utils/models/hotel_model.dart';
 import '../../../../core/utils/models/pagination_model.dart';
 import '../../domain/entities/hotel_data_entity.dart';
-import 'hotel_model.dart';
 
 class HotelDataModel extends HotelDataEntity {
   HotelDataModel({required super.hotels, required super.pagination});

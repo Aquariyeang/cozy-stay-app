@@ -1,9 +1,8 @@
-import 'package:cozy_stay/features/hotel_detail/domain/entities/room_type_entity.dart';
 import 'package:cozy_stay/features/hotel_detail/domain/use_case/hotel_detail_use_case.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
+import '../../../../core/utils/entities/room_type_entity.dart';
 import '../../../../core/utils/network/dio.dart';
 
 class RoomTypeController extends GetxController {

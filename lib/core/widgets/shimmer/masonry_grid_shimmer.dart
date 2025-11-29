@@ -11,7 +11,7 @@ class MasonryGridViewShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return MasonryGridView.builder(
       shrinkWrap: true,
-      physics: BouncingScrollPhysics(),
+      physics: AlwaysScrollableScrollPhysics(),
       gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
       ),
@@ -20,7 +20,7 @@ class MasonryGridViewShimmer extends StatelessWidget {
       mainAxisSpacing: CustomSpacing.gridSpacing + 5,
       itemCount: 8,
       itemBuilder: (context, index) {
-        return ShimmerWidget(width: double.infinity, height: 200);
+        return ShimmerWidget(width: double.infinity, height: 250);
       },
     );
   }

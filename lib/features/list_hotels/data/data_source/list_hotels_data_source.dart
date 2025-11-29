@@ -1,7 +1,6 @@
 import 'package:cozy_stay/core/utils/constants/api_routes.dart';
-import 'package:cozy_stay/features/list_hotels/data/models/hotel_model.dart';
-import 'package:cozy_stay/features/list_hotels/domain/entities/hotel_data_entity.dart';
 
+import '../../../../core/utils/models/hotel_model.dart';
 import '../../../../core/utils/network/dio.dart';
 
 class ListHotelsDataSource {
@@ -15,7 +14,7 @@ class ListHotelsDataSource {
   }) async {
     try {
       final response = await _dioClientService.dio.get(
-        "${ApiRoute.getHotelByProvinceId}/$id",
+        ApiRoute.getHotelByProvinceId(id),
         queryParameters: {'page': page, 'limit': limit},
       );
       print(response);

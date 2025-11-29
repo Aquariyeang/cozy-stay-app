@@ -2,7 +2,7 @@ import 'package:cozy_stay/features/home/presentation/page/home_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:get/get.dart';
 import '../features/booking/booking_screen.dart';
-import '../features/hotel_detail/presentation/page/hotel_detail_screen.dart';
+import '../features/hotel_detail/presentation/page/hotel_detail_page.dart';
 import '../features/list_hotels/presentation/page/list_hotel_page.dart';
 import '../features/main/main_binding.dart';
 import '../features/main/main_screen.dart';

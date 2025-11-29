@@ -1,5 +1,5 @@
 import 'package:cozy_stay/core/widgets/shimmer/shimmer_widget.dart';
-import 'package:cozy_stay/features/hotel_detail/presentation/controller/room_type_controller.dart';
+import 'package:cozy_stay/features/hotel_detail/presentation/controller/hotel_detail_controllers.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -34,7 +34,7 @@ class RoomTypeGridviewWidget extends StatelessWidget {
         itemCount:
             controller.roomTypeList.length +
             (controller.isLoadingMore.value && controller.hasMoreData.value
-                ? 4
+                ? 3
                 : 0),
         itemBuilder: (context, index) {
           if (index < controller.roomTypeList.length) {
@@ -44,11 +44,11 @@ class RoomTypeGridviewWidget extends StatelessWidget {
               title: item.name,
               maxGuest: item.maxGuest.toString(),
               beds: item.numberOfBeds.toString(),
-              price: item.unitPrice.toString(),
-              discount: item.discountPercentage.toString(),
+              price: item.unitPrice,
+              discount: item.discountPercentage!,
             );
           } else {
-            return ShimmerWidget(height: 200, width: double.infinity);
+            return ShimmerWidget(height: 250, width: double.infinity);
           }
         },
       );

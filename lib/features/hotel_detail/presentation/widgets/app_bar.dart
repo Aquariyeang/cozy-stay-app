@@ -8,8 +8,7 @@ import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/images.dart';
 import '../../../../core/utils/constants/navigation_id.dart';
 import '../../../../core/widgets/icons/svg_icon.dart';
-import '../controller/hotel_detail_controller.dart';
-import '../controller/room_type_controller.dart';
+import '../controller/hotel_detail_controllers.dart';
 
 class HotelDetailAppBar extends StatelessWidget implements PreferredSize {
   const HotelDetailAppBar({super.key, required this.controller});

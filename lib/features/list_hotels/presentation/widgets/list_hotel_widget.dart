@@ -7,10 +7,10 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 
 import '../../../../core/utils/helpers/size_calculator.dart';
+import '../../../../core/widgets/cards/hotel_card.dart';
 import '../../../../core/widgets/placeholders/empty_widget.dart';
 import '../../../../routes/routes.dart';
 import '../controllers/list_hotel_controller.dart';
-import 'hotel_card.dart';
 import 'list_hotel_shimmer.dart';
 
 class ListHotelWidget extends StatelessWidget {

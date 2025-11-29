@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:cozy_stay/features/home/data/models/carousel_model.dart';
-import 'package:cozy_stay/features/home/presentation/controllers/carousel_controller.dart';
-import 'package:cozy_stay/features/home/presentation/widgets/shimmers.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/utils/extensions/size_ext.dart';
+import '../../../../core/widgets/shimmer/carousel_shimmer.dart';
+import '../controllers/carousel_controller.dart';
 
 class CarouselWidget extends StatelessWidget {
   CarouselWidget({super.key, required this.controller});

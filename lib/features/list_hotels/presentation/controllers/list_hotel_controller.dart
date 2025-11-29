@@ -1,6 +1,7 @@
-import 'package:cozy_stay/features/list_hotels/domain/entities/hotel_enity.dart';
 import 'package:cozy_stay/features/list_hotels/domain/use_case/list_hotel_use_case.dart';
 import 'package:get/get.dart';
+
+import '../../../../core/utils/entities/hotel_entity.dart';
 
 class ListHotelController extends GetxController {
   final ListHotelUseCase useCase;

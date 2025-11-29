@@ -6,6 +6,7 @@ import '../../utils/constants/colors.dart';
 import '../../utils/constants/enum.dart';
 import '../../utils/constants/shadow.dart';
 import '../../utils/extensions/text_theme_ext.dart';
+import '../../utils/helpers/text_formatter.dart';
 import '../containers/rounded_container.dart';
 import '../images/rounded_image.dart';
 import '../spacing/spacing.dart';
@@ -17,14 +18,17 @@ class RoomCard extends StatelessWidget {
     required this.maxGuest,
     required this.beds,
     required this.price,
-    this.discount = "",
+    required this.discount,
     required this.hotelImage,
   });
-  String title, maxGuest, beds, price, hotelImage;
-  String? discount;
+  String title, maxGuest, beds, hotelImage;
+  double discount, price;
 
   @override
   Widget build(BuildContext context) {
+    final priceText = price.toStringAsFixed(2);
+    final discountPrice = price - (price * discount / 100);
+
     return MyRoundedContainer(
       padding: PaddingCustom.mdPadding,
       color: MyColor.white,
@@ -45,7 +49,10 @@ class RoomCard extends StatelessWidget {
           ),
           SpaceY(),
           //------------------Room Type Name-----------------//
-          Text(title, style: context.txt.titleSmall!.apply(fontWeightDelta: 1)),
+          Text(
+            toCapital(title),
+            style: context.txt.titleSmall!.apply(fontWeightDelta: 1),
+          ),
           //------------------Room Type Max Guest-----------------//
           Row(
             children: [
@@ -79,29 +86,54 @@ class RoomCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               //------------------Discount-----------------//
-              MyRoundedContainer(
-                radius: RadiusCustom.smRadius,
-                padding: EdgeInsets.symmetric(
-                  vertical: CommonSize.xs,
-                  horizontal: CommonSize.lg,
-                ),
-                color: MyColor.red.withOpacity(0.2),
-                child: Text(
-                  "$discount %",
-                  style: context.txt.bodyMedium!.apply(
-                    color: MyColor.red,
-                    fontWeightDelta: 3,
-                  ),
-                ),
-              ),
+              discount != 0
+                  ? Flexible(
+                      child: MyRoundedContainer(
+                        radius: RadiusCustom.smRadius,
+                        padding: EdgeInsets.symmetric(
+                          vertical: CommonSize.xs,
+                          horizontal: CommonSize.lg,
+                        ),
+                        color: MyColor.red.withOpacity(0.2),
+                        child: Text(
+                          "${discount.toStringAsFixed(0)}% Off",
+                          style: context.txt.bodyMedium!.apply(
+                            color: MyColor.red,
+                            fontWeightDelta: 3,
+                          ),
+                        ),
+                      ),
+                    )
+                  : SizedBox(),
               //------------------Price-----------------//
-              Text(
-                "\$" + price,
-                style: context.txt.titleSmall!.apply(
-                  color: MyColor.red,
-                  fontWeightDelta: 2,
-                ),
-              ),
+              discount != 0
+                  ? Column(
+                      children: [
+                        Text(
+                          "\$ $priceText",
+                          style: context.txt.bodySmall!.apply(
+                            color: MyColor.red,
+                            fontWeightDelta: 2,
+                            decoration: TextDecoration.lineThrough,
+                            decorationStyle: TextDecorationStyle.solid,
+                          ),
+                        ),
+                        Text(
+                          "\$$discountPrice",
+                          style: context.txt.titleSmall!.apply(
+                            color: MyColor.red,
+                            fontWeightDelta: 2,
+                          ),
+                        ),
+                      ],
+                    )
+                  : Text(
+                      "\$ $priceText",
+                      style: context.txt.titleSmall!.apply(
+                        color: MyColor.red,
+                        fontWeightDelta: 2,
+                      ),
+                    ),
             ],
           ),
         ],

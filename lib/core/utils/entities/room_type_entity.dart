@@ -1,12 +1,12 @@
 // room_type_entity.dart
-import '../../../../core/utils/entities/primary_image_entity.dart';
+import '../../../../core/utils/entities/image_entity.dart';
 
 class RoomTypeEntity {
   final int id;
   final int categoryId;
   final int hotelId;
   final String name;
-  final String unitPrice;
+  final double unitPrice;
   final int maxGuest;
   final int numberOfBeds;
   final String description;
@@ -14,7 +14,7 @@ class RoomTypeEntity {
   final String? discountStartDate;
   final String? discountEndDate;
   final int? ratingCount;
-  final PrimaryImageEntity primaryImage;
+  final ImageEntity primaryImage;
   RoomTypeEntity({
     required this.id,
     required this.categoryId,

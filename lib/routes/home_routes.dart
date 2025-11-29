@@ -8,7 +8,7 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/default_route.dart';
 import '../core/bindings/hotel_detail_binding.dart';
 import '../features/home/presentation/page/home_page.dart';
-import '../features/hotel_detail/presentation/page/hotel_detail_screen.dart';
+import '../features/hotel_detail/presentation/page/hotel_detail_page.dart';
 import '../features/list_hotels/presentation/page/list_hotel_page.dart';
 
 class HomeRoutes extends StatelessWidget {

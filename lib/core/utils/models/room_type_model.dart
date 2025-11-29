@@ -1,6 +1,5 @@
-// room_type_model.dart
-import 'package:cozy_stay/features/hotel_detail/domain/entities/room_type_entity.dart';
-import '../../../../core/utils/models/primary_image_model.dart';
+import '../../../../core/utils/models/image_model.dart';
+import '../entities/room_type_entity.dart';
 
 class RoomTypeModel extends RoomTypeEntity {
   RoomTypeModel({
@@ -25,15 +24,17 @@ class RoomTypeModel extends RoomTypeEntity {
       categoryId: json['category_id'] ?? 0,
       hotelId: json['hotel_id'] ?? 0,
       name: json['name'] ?? '',
-      unitPrice: json['unit_price'] ?? '',
+      unitPrice: double.parse(json['unit_price']),
       maxGuest: json['max_guest'] ?? 0,
       numberOfBeds: json['number_of_beds'] ?? 0,
       description: json['description'] ?? '',
-      discountPercentage: (json['discount_percentage'] as num?)?.toDouble(),
+      discountPercentage: json['discount_percentage'] != null
+          ? json['discount_percentage'].toDouble()
+          : 0.0,
       discountStartDate: json['discount_start_date'],
       discountEndDate: json['discount_end_date'],
       ratingCount: json['rating_count'],
-      primaryImage: PrimaryImageModel.fromJson(json['primary_image'] ?? {}),
+      primaryImage: ImageModel.fromJson(json['primary_image'] ?? {}),
     );
   }
 
@@ -50,6 +51,6 @@ class RoomTypeModel extends RoomTypeEntity {
     'discount_start_date': discountStartDate,
     'discount_end_date': discountEndDate,
     'rating_count': ratingCount,
-    'primary_image': (primaryImage as PrimaryImageModel).toJson(),
+    'primary_image': (primaryImage as ImageModel).toJson(),
   };
 }

@@ -7,7 +7,7 @@ import '../../../../core/utils/constants/enum.dart';
 import '../../../../core/utils/extensions/text_theme_ext.dart';
 import '../../../../core/widgets/images/rounded_image.dart';
 import '../../../../core/widgets/spacing/spacing.dart';
-import '../../domain/entities/hotel_enity.dart';
+import '../../utils/entities/hotel_entity.dart';
 
 class HotelCard extends StatelessWidget {
   HotelCard({super.key, required this.data, this.onTap});

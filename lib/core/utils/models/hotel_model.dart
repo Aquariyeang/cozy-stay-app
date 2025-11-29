@@ -1,7 +1,5 @@
-import 'package:cozy_stay/features/list_hotels/domain/entities/hotel_data_entity.dart';
-
-import '../../domain/entities/hotel_enity.dart';
-import 'hotel_image_model.dart';
+import 'package:cozy_stay/core/utils/entities/hotel_entity.dart';
+import 'package:cozy_stay/core/utils/models/image_model.dart';
 
 class HotelModel extends HotelEntity {
   HotelModel({
@@ -30,7 +28,7 @@ class HotelModel extends HotelEntity {
       description: json['description'],
       hotelImages:
           (json['hotel_images'] as List<dynamic>?)
-              ?.map((e) => HotelImageModel.fromJson(e))
+              ?.map((e) => ImageModel.fromJson(e))
               .toList() ??
           [],
     );
