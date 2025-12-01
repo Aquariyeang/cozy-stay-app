@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cozy_stay/core/utils/extensions/size_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -29,20 +30,19 @@ class HotelHeaderSection extends StatelessWidget {
           width: double.infinity,
           height: CustomSizing.hotelCoverHeight,
         ),
-        SizedBox(
-          width: double.infinity,
-          height: 90,
+        AspectRatio(
+          aspectRatio: 6 / 1,
           child: Stack(
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                top: -60,
+                top: -60.scale(context),
                 left: 20,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     CircleAvatar(
-                      radius: 60,
+                      radius: 60.scale(context),
                       backgroundColor: MyColor.white,
                       backgroundImage: CachedNetworkImageProvider(profile),
                     ),

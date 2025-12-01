@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/features/home/data/models/category_model.dart';
 import 'package:cozy_stay/features/home/presentation/controllers/category_controller.dart';
 import 'package:cozy_stay/features/home/presentation/widgets/room_type_item.dart';
@@ -8,7 +9,7 @@ import 'package:get/get.dart';
 
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/extensions/text_theme_ext.dart';
-import '../../../../core/widgets/shimmer/list_room_type_shimmer.dart';
+import '../../../../core/widgets/shimmer/list_item_shimmer.dart';
 import '../../../../core/widgets/spacing/spacing.dart';
 
 class ListRoomTypeWidget extends StatelessWidget {
@@ -19,7 +20,7 @@ class ListRoomTypeWidget extends StatelessWidget {
     final data = controller.categoriesList;
     return Obx(() {
       if (controller.isLoading.value) {
-        return ListTypeShimmer();
+        return ListItemShimmer(radius: RadiusCustom.mdRadius);
       }
       return Container(
         padding: EdgeInsets.symmetric(horizontal: 12),

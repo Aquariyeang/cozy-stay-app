@@ -1,20 +1,19 @@
-import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
-import 'package:cozy_stay/core/utils/constants/colors.dart';
-import 'package:cozy_stay/core/utils/extensions/text_theme_ext.dart';
-import 'package:cozy_stay/core/widgets/spacing/spacing.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart' hide Text;
+import 'package:flutter/material.dart' hide Text;
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:lottie/lottie.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+
+import '../../core/widgets/appbars/tool_bar_content_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
   ProfileScreen({super.key});
 
+  final outer = Get.put(ToolBarContentController());
+
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ElevatedButton(onPressed: () {}, child: Text("Click here")),
-    );
+    return Scaffold(body: Container());
   }
 }

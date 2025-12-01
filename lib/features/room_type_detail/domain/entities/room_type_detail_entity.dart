@@ -1,6 +1,7 @@
+import 'package:cozy_stay/core/utils/entities/image_data_entity.dart';
+
 import '../../../../core/utils/entities/amenity_entity.dart';
 import '../../../../core/utils/entities/hotel_entity.dart';
-import '../../../../core/utils/entities/image_entity.dart';
 
 class RoomTypeDetailEntity {
   final int id;
@@ -14,10 +15,8 @@ class RoomTypeDetailEntity {
   final double discountPercentage;
   final String? discountStartDate;
   final String? discountEndDate;
-  final List<ImageEntity> images;
   final List<AmenityEntity> amenities;
   final HotelEntity hotel;
-
   RoomTypeDetailEntity({
     required this.id,
     required this.categoryId,
@@ -30,8 +29,21 @@ class RoomTypeDetailEntity {
     required this.discountPercentage,
     this.discountStartDate,
     this.discountEndDate,
-    required this.images,
     required this.amenities,
     required this.hotel,
   });
+  RoomTypeDetailEntity.empty()
+    : id = 0,
+      categoryId = 0,
+      hotelId = 0,
+      name = '',
+      unitPrice = 0.0,
+      maxGuest = 0,
+      numberOfBeds = 0,
+      description = '',
+      discountPercentage = 0.0,
+      discountStartDate = null,
+      discountEndDate = null,
+      amenities = [],
+      hotel = HotelEntity.empty();
 }

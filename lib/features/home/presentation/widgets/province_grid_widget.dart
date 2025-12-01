@@ -1,10 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/utils/helpers/device.dart';
 import 'package:cozy_stay/core/widgets/shimmer/shimmer_widget.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import '../../../../core/widgets/cards/province_card.dart';
 import '../../../../core/widgets/cards/province_card.dart';
@@ -24,17 +26,9 @@ class SliverProvinceGridWidget extends StatelessWidget {
       }
       return SliverPadding(
         padding: PaddingCustom.defaultXPadding,
-        sliver: SliverGrid.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-          ),
-          itemCount:
-              controller.provinceList.length +
-              ((controller.isLoadingMore.value && controller.hasMoreData.value)
-                  ? 5
-                  : 0),
+        sliver: SliverMasonryGrid.count(
+          crossAxisSpacing: CustomSpacing.gridSpacing,
+          mainAxisSpacing: CustomSpacing.gridSpacing,
           itemBuilder: (context, index) {
             if (index < controller.provinceList.length) {
               final province = controller.provinceList[index];
@@ -57,6 +51,12 @@ class SliverProvinceGridWidget extends StatelessWidget {
               return ShimmerWidget(radius: 0);
             }
           },
+          childCount:
+              controller.provinceList.length +
+              ((controller.isLoadingMore.value && controller.hasMoreData.value)
+                  ? 5
+                  : 0),
+          crossAxisCount: DeviceUtils.isMobile(context) ? 2 : 3,
         ),
       );
     });

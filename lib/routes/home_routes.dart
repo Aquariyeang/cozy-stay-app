@@ -1,19 +1,20 @@
 import 'package:cozy_stay/core/bindings/home_binding.dart';
 import 'package:cozy_stay/core/bindings/list_hotel_binding.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/features/room_type_detail/presentation/page/room_type_detail_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/default_route.dart';
 import '../core/bindings/hotel_detail_binding.dart';
+import '../core/bindings/room_type_detail_binding.dart';
 import '../features/home/presentation/page/home_page.dart';
 import '../features/hotel_detail/presentation/page/hotel_detail_page.dart';
 import '../features/list_hotels/presentation/page/list_hotel_page.dart';
 
 class HomeRoutes extends StatelessWidget {
   const HomeRoutes({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Navigator(
@@ -61,6 +62,21 @@ class HomeRoutes extends StatelessWidget {
                 ),
               );
             }
+          // case MyRoute.roomTypeDetail:
+          //   {
+          //     return GetPageRoute(
+          //       settings: settings,
+          //       binding: RoomTypeDetailBinding(),
+          //       page: () => RoomTypeDetailPage(
+          //         id: settings.arguments is Map
+          //             ? (settings.arguments as Map)['id']
+          //             : 0,
+          //         name: settings.arguments is Map
+          //             ? (settings.arguments as Map)['name']
+          //             : '',
+          //       ),
+          //     );
+          //   }
         }
         return null;
       },

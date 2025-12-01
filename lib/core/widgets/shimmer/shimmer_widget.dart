@@ -10,17 +10,10 @@ class ShimmerWidget extends StatelessWidget {
     this.width,
     this.height,
     this.shape = BoxShape.rectangle,
-    this.radius = 12,
+    this.radius,
   });
-  ShimmerWidget.circular({
-    this.height,
-    this.width,
-    this.shape = BoxShape.circle,
-    this.radius = 12,
-  });
-
   double? width, height;
-  double radius;
+  double? radius;
   BoxShape shape;
 
   @override
@@ -32,7 +25,9 @@ class ShimmerWidget extends StatelessWidget {
         width: width,
         height: height,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius),
+          borderRadius: radius != null
+              ? BorderRadius.circular(radius != null ? radius! : 0)
+              : null,
           shape: shape,
           color: MyColor.grey1,
         ),

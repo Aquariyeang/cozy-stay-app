@@ -1,10 +1,12 @@
+import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/widgets/appbars/tool_bar_content_widget.dart';
 import 'package:cozy_stay/features/hotel_detail/presentation/controller/hotel_detail_controllers.dart';
 import 'package:cozy_stay/features/hotel_detail/presentation/widgets/room_type_gridview_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
-import '../widgets/app_bar.dart';
+
 import '../widgets/hotel_header_section.dart';
 
 class HotelDetailPage extends StatelessWidget {
@@ -25,7 +27,11 @@ class HotelDetailPage extends StatelessWidget {
       child: Scaffold(
         extendBody: true,
         extendBodyBehindAppBar: true,
-        appBar: HotelDetailAppBar(controller: roomTypeController),
+        appBar: ToolBarContentWidget(
+          controller: roomTypeController.toolBar,
+          title: hotelName,
+          navId: MyNavIDs.home,
+        ),
         body: SingleChildScrollView(
           controller: roomTypeController.scrollingController,
           child: Column(

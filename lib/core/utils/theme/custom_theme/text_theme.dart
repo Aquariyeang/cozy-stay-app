@@ -25,7 +25,7 @@ class MyTextTheme {
 
     // Title
     titleLarge: TextStyle(
-      fontSize: 20.scaleFont(context),
+      fontSize: 19.scaleFont(context),
       fontWeight: FontWeight.w600,
       color: MyColor.mazarineBlue,
     ),
@@ -36,7 +36,7 @@ class MyTextTheme {
     ),
     titleSmall: TextStyle(
       fontSize: 16.scaleFont(context),
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w600,
       color: MyColor.mazarineBlue,
     ),
 
@@ -49,7 +49,7 @@ class MyTextTheme {
     bodyMedium: TextStyle(
       fontSize: 14.scaleFont(context),
       fontWeight: FontWeight.w500,
-      color: MyColor.dark4,
+      color: MyColor.mazarineBlue,
     ),
     bodySmall: TextStyle(
       fontSize: 12.scaleFont(context),

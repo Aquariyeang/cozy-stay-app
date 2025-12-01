@@ -10,7 +10,7 @@ class RoomTypeEntity {
   final int maxGuest;
   final int numberOfBeds;
   final String description;
-  final double? discountPercentage;
+  final double discountPercentage;
   final String? discountStartDate;
   final String? discountEndDate;
   final int? ratingCount;
@@ -24,7 +24,7 @@ class RoomTypeEntity {
     required this.maxGuest,
     required this.numberOfBeds,
     required this.description,
-    this.discountPercentage,
+    required this.discountPercentage,
     this.discountStartDate,
     this.discountEndDate,
     this.ratingCount,

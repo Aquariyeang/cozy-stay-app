@@ -1,4 +1,4 @@
-import 'package:cozy_stay/features/booking/widgets/booking_tab_bar.dart';
+import 'package:cozy_stay/features/booking_history/widgets/booking_tab_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/utils/helpers/size_calculator.dart';

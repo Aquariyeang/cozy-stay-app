@@ -11,22 +11,21 @@ class ProvinceTitleTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         ClipPath(
-          clipper: _ArrowLeftClipper(),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
             decoration: BoxDecoration(
-              color: MyColor.primary.withOpacity(0.6),
+              color: MyColor.primary.withOpacity(0.2),
               borderRadius: BorderRadius.circular(3),
               border: BoxBorder.fromLTRB(
-                right: BorderSide(color: MyColor.primary, width: 10),
+                left: BorderSide(color: MyColor.primary, width: 10),
               ),
             ),
             child: Text(
               name,
-              style: context.txt.titleSmall!.apply(color: MyColor.lynxWhite),
+              style: context.txt.titleSmall!.apply(color: MyColor.primary),
             ),
           ),
         ),

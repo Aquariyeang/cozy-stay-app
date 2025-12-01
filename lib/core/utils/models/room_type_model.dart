@@ -11,7 +11,7 @@ class RoomTypeModel extends RoomTypeEntity {
     required super.maxGuest,
     required super.numberOfBeds,
     required super.description,
-    super.discountPercentage,
+    required super.discountPercentage,
     super.discountStartDate,
     super.discountEndDate,
     super.ratingCount,

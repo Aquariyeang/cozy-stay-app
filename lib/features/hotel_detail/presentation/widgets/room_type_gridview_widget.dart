@@ -1,9 +1,13 @@
+import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/utils/helpers/device.dart';
 import 'package:cozy_stay/core/widgets/shimmer/shimmer_widget.dart';
 import 'package:cozy_stay/features/hotel_detail/presentation/controller/hotel_detail_controllers.dart';
+import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get.dart';
 
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/widgets/cards/room_card.dart';
@@ -26,7 +30,7 @@ class RoomTypeGridviewWidget extends StatelessWidget {
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
         gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
+          crossAxisCount: DeviceUtils.isMobile(context) ? 2 : 3,
         ),
         padding: PaddingCustom.mdPadding,
         crossAxisSpacing: CustomSpacing.gridSpacing + 5,
@@ -46,6 +50,12 @@ class RoomTypeGridviewWidget extends StatelessWidget {
               beds: item.numberOfBeds.toString(),
               price: item.unitPrice,
               discount: item.discountPercentage!,
+              onTap: () {
+                Get.toNamed(
+                  MyRoute.roomTypeDetail,
+                  arguments: {'id': item.id, 'name': item.name},
+                );
+              },
             );
           } else {
             return ShimmerWidget(height: 250, width: double.infinity);

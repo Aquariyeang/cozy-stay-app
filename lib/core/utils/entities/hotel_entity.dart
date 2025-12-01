@@ -23,4 +23,15 @@ class HotelEntity {
     this.description,
     required this.hotelImages,
   });
+  HotelEntity.empty()
+    : id = 0,
+      name = '',
+      address = '',
+      phoneNumber = '',
+      latitude = '0.0',
+      longitude = '0.0',
+      provinceId = 0,
+      userId = 0,
+      description = null,
+      hotelImages = [];
 }

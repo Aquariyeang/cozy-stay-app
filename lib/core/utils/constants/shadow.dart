@@ -10,6 +10,12 @@ class MyShadow {
     spreadRadius: 0,
     blurRadius: 30,
   );
+  static BoxShadow shadow2 = BoxShadow(
+    color: MyColor.black.withOpacity(0.1),
+    offset: Offset(0, 4),
+    spreadRadius: 0,
+    blurRadius: 30,
+  );
   static BoxShadow cardShadow = BoxShadow(
     color: MyColor.black.withOpacity(0.01),
     offset: Offset(0, 4),

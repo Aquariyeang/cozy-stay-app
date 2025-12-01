@@ -4,14 +4,15 @@ import 'package:get/get.dart';
 
 import '../../../../core/utils/entities/room_type_entity.dart';
 import '../../../../core/utils/network/dio.dart';
+import '../../../../core/widgets/appbars/tool_bar_content_widget.dart';
 
 class RoomTypeController extends GetxController {
   final HotelDetailUseCase useCase;
   final int hotelId;
   RoomTypeController({required this.useCase, required this.hotelId});
   //-------------------------------------------//
-  var roomTypeList = <RoomTypeEntity>[].obs;
-  Rx<bool> isShowToolBarContent = true.obs;
+  late ToolBarContentController toolBar;
+  RxList<RoomTypeEntity> roomTypeList = <RoomTypeEntity>[].obs;
 
   //-------------------------------------------//
   late final ScrollController scrollingController;
@@ -23,6 +24,7 @@ class RoomTypeController extends GetxController {
   //-------------------------------------------//
   @override
   void onInit() {
+    toolBar = ToolBarContentController();
     scrollingController = ScrollController();
     addScrollListener();
     fetchRoomTypes(id: hotelId);
@@ -37,7 +39,6 @@ class RoomTypeController extends GetxController {
     if (isLoading.value) return;
     page = 1;
     isLoading(true);
-    await Future.delayed(Duration(seconds: 5));
     final response = await useCase.getRoomType(
       id: id,
       page: page,
@@ -55,9 +56,8 @@ class RoomTypeController extends GetxController {
   }) async {
     int nextPage = page + 1;
     if (isLoadingMore.value || !hasMoreData.value || isRefreshing.value) return;
-    print("call laod more method");
     isLoadingMore(true);
-    await Future.delayed(Duration(seconds: 5));
+
     final response = await useCase.getRoomType(
       id: id,
       page: nextPage,
@@ -71,7 +71,6 @@ class RoomTypeController extends GetxController {
 
   //-------------------------------------------//
   Future<void> onRefresh() async {
-    print("call refresh");
     if (isRefreshing.value || isLoadingMore.value) return;
     isRefreshing(true);
     await fetchRoomTypes(id: hotelId);
@@ -86,16 +85,15 @@ class RoomTypeController extends GetxController {
 
   void addScrollListener() {
     scrollingController.addListener(() {
-      if (scrollingController.position.pixels < 100) {
-        isShowToolBarContent(true);
+      if (scrollingController.position.pixels > 100) {
+        toolBar.isShowToolBarContent(true);
       } else {
-        isShowToolBarContent(false);
+        toolBar.isShowToolBarContent(false);
       }
       if (!hasMoreData.value || isLoadingMore.value || isRefreshing.value)
         return;
       if (scrollingController.position.pixels >=
           scrollingController.position.maxScrollExtent - 90) {
-        print("pass position we detect");
         loadMoreData(id: hotelId);
       }
     });

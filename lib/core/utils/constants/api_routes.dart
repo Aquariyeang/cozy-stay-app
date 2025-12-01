@@ -4,4 +4,5 @@ class ApiRoute {
   static String getAllCategories = "/category";
   static String getHotelByProvinceId(int id) => "/hotel/province/${id}";
   static String getAllRoomTypesByHotelId(int id) => "/hotel/${id}/room-type";
+  static String getRoomTypeDetail(int id) => "/hotel/room-type/${id}";
 }

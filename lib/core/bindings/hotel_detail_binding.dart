@@ -18,6 +18,9 @@ class HotelDetailBinding extends Bindings {
         ),
       ),
     );
-    Get.lazyPut(() => RoomTypeController(useCase: useCase, hotelId: hotelId));
+    Get.lazyPut(
+      () => RoomTypeController(useCase: useCase, hotelId: hotelId),
+      fenix: true,
+    );
   }
 }
