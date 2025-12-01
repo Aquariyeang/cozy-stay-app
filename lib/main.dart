@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 import 'package:get_storage/get_storage.dart';
 
 import 'core/utils/theme/theme_controller.dart';

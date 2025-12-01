@@ -23,7 +23,6 @@ class ToolBarContentWidget extends StatelessWidget implements PreferredSize {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      print("Build");
       final iShow = controller.isShowToolBarContent.value;
       return AnimatedContainer(
         duration: Duration(milliseconds: 10),

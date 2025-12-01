@@ -1,6 +1,12 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
+import 'package:cozy_stay/core/utils/helpers/helper_functions.dart';
+import 'package:cozy_stay/core/utils/helpers/validators.dart';
+import 'package:cozy_stay/features/booking/presentation/controllers/booking_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
@@ -10,63 +16,64 @@ import '../../../../core/utils/helpers/formatter.dart';
 import '../../../../core/widgets/spacing/spacing.dart';
 
 class CheckInCheckOutPicker extends StatelessWidget {
-  const CheckInCheckOutPicker({super.key});
+  CheckInCheckOutPicker({super.key});
+
+  final controller = Get.find<BookingController>();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: PaddingCustom.mdPadding,
-      decoration: BoxDecoration(
-        color: MyColor.white,
-        borderRadius: BorderRadius.circular(RadiusCustom.smRadius),
-        border: BoxBorder.all(width: 1, color: MyColor.cloud),
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("Pick Your Stay Dates", style: context.txt.bodyLarge),
-              IconButton(
-                onPressed: () async {
-                  final value = await showCalendarDatePicker2Dialog(
-                    context: context,
-                    config: config,
-                    dialogSize: Size(400, 400),
-                  );
-                },
-                icon: Icon(Icons.calendar_month),
-              ),
-            ],
-          ),
-          SpaceY(),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  readOnly: true,
-                  controller: TextEditingController(
-                    text: Formatter.formatDate(DateTime.now()),
-                  ),
-                  decoration: InputDecoration(labelText: "Check-In"),
+    return Obx(() {
+      final dates = controller.dateValue;
+      if (dates.isNotEmpty) {
+        controller.checkInTxtController.text = Formatter.formatDate(dates[0]!);
+      }
+      if (dates.length == 2) {
+        controller.checkOutTxtController.text = Formatter.formatDate(dates[1]!);
+      }
+      return Container(
+        padding: PaddingCustom.mdPadding,
+        decoration: BoxDecoration(
+          color: MyColor.white,
+          borderRadius: BorderRadius.circular(RadiusCustom.smRadius),
+          border: BoxBorder.all(width: 1, color: MyColor.cloud),
+        ),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text("Pick Your Stay Dates", style: context.txt.bodyLarge),
+                IconButton(
+                  onPressed: () async {
+                    controller.showCalendar();
+                  },
+                  icon: Icon(Icons.calendar_month),
                 ),
-              ),
-              SpaceX(),
-              Expanded(
-                child: TextField(
-                  readOnly: true,
-                  controller: TextEditingController(
-                    text: Formatter.formatDate(
-                      DateTime.now().add(Duration(days: 1)),
-                    ),
+              ],
+            ),
+            SpaceY(),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    readOnly: true,
+                    controller: controller.checkInTxtController,
+                    decoration: InputDecoration(labelText: "Check-In"),
                   ),
-                  decoration: InputDecoration(labelText: "Check-Out"),
                 ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+                SpaceX(),
+                Expanded(
+                  child: TextField(
+                    readOnly: true,
+                    controller: controller.checkOutTxtController,
+                    decoration: InputDecoration(labelText: "Check-Out"),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

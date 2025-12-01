@@ -10,4 +10,6 @@ final config = CalendarDatePicker2WithActionButtonsConfig(
   weekdayLabels: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   daySplashColor: MyColor.primary.withOpacity(0.03),
   selectedDayHighlightColor: MyColor.primary,
+  firstDate: DateTime.now(),
+  allowSameValueSelection: false,
 );

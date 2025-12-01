@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/bindings/booking_binding.dart';
 import 'package:cozy_stay/core/bindings/room_type_detail_binding.dart';
 import 'package:cozy_stay/features/home/presentation/page/home_page.dart';
 import 'package:cozy_stay/features/room_type_detail/presentation/page/room_type_detail_page.dart';
@@ -23,7 +24,7 @@ class AppPage {
     GetPage(
       name: MyRoute.roomTypeDetail,
       page: () => RoomTypeDetailPage(),
-      binding: RoomTypeDetailBinding(),
+      bindings: [RoomTypeDetailBinding(), BookingBinding()],
     ),
   ];
 }

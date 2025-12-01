@@ -1,15 +1,9 @@
-import '../../../features/home/data/models/province_model.dart';
+import 'package:cozy_stay/core/utils/entities/response_entity.dart';
 
-class ResponseModel {
-  String? success;
-  String? message;
-  ProvinceDataModel? data;
-  ResponseModel({this.success, this.message, this.data});
-  ResponseModel.fromJson(Map<String, dynamic> json) {
-    success = json['success'];
-    message = json['message'];
-    data = json['data'] != null
-        ? ProvinceDataModel.fromJson(json['data'])
-        : null;
+class ResponseModel extends ResponseEntity {
+  ResponseModel({required super.message, required super.success});
+
+  factory ResponseModel.fromJson(Map<String, dynamic> json) {
+    return ResponseModel(message: json["message"], success: json["success"]);
   }
 }

@@ -1,7 +1,11 @@
+import 'package:cozy_stay/features/booking/presentation/controllers/booking_controller.dart';
 import 'package:cozy_stay/features/booking/presentation/page/booking_page.dart';
 import 'package:cozy_stay/features/room_type_detail/domain/entities/room_type_detail_data_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/constants/shadow.dart';
@@ -11,6 +15,7 @@ import '../../../../core/widgets/spacing/spacing.dart';
 class RoomTypeBookingButton extends StatelessWidget {
   RoomTypeBookingButton({super.key, required this.roomType});
   final RoomTypeDetailDataEntity roomType;
+  final bookingController = Get.find<BookingController>();
 
   @override
   Widget build(BuildContext context) {
@@ -25,23 +30,18 @@ class RoomTypeBookingButton extends StatelessWidget {
         children: [
           ElevatedButton(
             onPressed: () {
-              showModalBottomSheet(
-                context: context,
+              Get.bottomSheet(
+                BookingPage(roomTypeDetailDataEntity: roomType),
+                isScrollControlled: true,
                 isDismissible: false,
-                isScrollControlled: true, // IMPORTANT
-                useSafeArea: true, // IMPORTANT
-                backgroundColor:
-                    Colors.transparent, // Remove default rounded corners
-                builder: (context) {
-                  return BookingPage(roomTypeDetailDataEntity: roomType);
-                },
+                backgroundColor: Colors.transparent,
               );
             },
             child: Row(
               children: [
                 Text(
                   "Booking Now",
-                  style: context.txt.titleSmall!.apply(
+                  style: context.txt.bodyMedium!.apply(
                     color: MyColor.lynxWhite,
                   ),
                 ),
