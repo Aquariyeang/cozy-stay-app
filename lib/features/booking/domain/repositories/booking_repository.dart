@@ -3,5 +3,5 @@ import 'package:dio/dio.dart';
 
 abstract class BookingRepository {
   Future<ResponseEntity> checkAvailability(FormData bookingData);
-  Future<void> createBooking(int roomId, FormData bookingData);
+  Future<ResponseEntity> createBooking(FormData bookingData);
 }

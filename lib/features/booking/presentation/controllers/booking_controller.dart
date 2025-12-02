@@ -17,10 +17,11 @@ class BookingController extends GetxController {
   BookingController(this._useCase);
   //-----------------------------------------------------------------------------------//
   RxBool isLoading = false.obs;
-  Rx<ResponseEntity> responseEntity = ResponseEntity(
+  Rx<ResponseEntity> availabilityResponse = ResponseEntity(
     message: "",
     success: false,
   ).obs;
+
   //-----------------------------------------------------------------------------------//
   var dateValue = <DateTime?>[].obs;
   var checkInTxtController = TextEditingController();
@@ -32,16 +33,17 @@ class BookingController extends GetxController {
   DateTime get checkIn => dateValue.isNotEmpty ? dateValue[0]! : today;
   DateTime get checkOut => dateValue.length == 2 ? dateValue[1]! : tomorrow;
   int get nights => (checkOut.difference(checkIn).inDays);
-  //--------------------------------------//
+  //----------------------------------------------------------------------------------//
+  //----------------------Check Availability-----------------------//
   Future<void> checkAvailability(FormData bookingData) async {
     isLoading(true);
     await Future.delayed(Duration(seconds: 3));
     final response = await _useCase.checkAvailability(bookingData);
-    responseEntity.value = response;
+    availabilityResponse.value = response;
     isLoading(false);
   }
 
-  //--------------------------------------//
+  //-----------------------Show Calendar-----------------------//
   Future<void> showCalendar() async {
     final pickedValue = await showCalendarDatePicker2Dialog(
       context: Get.context!,
@@ -52,12 +54,13 @@ class BookingController extends GetxController {
     if (pickedValue != null && pickedValue.isNotEmpty) {
       if (Validator.isValidatedPickedRangeDate(pickedValue)) {
         dateValue.value = pickedValue;
-        responseEntity.value = ResponseEntity(message: "", success: false);
+        availabilityResponse.value = ResponseEntity(
+          message: "",
+          success: false,
+        );
       }
     }
   }
-
-  Future<void> createBooking() async {}
 
   @override
   void onInit() {

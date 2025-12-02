@@ -1,3 +1,4 @@
+import 'package:cozy_stay/features/booking/presentation/controllers/create_booking_controller.dart';
 import 'package:get/get.dart';
 
 import '../../features/booking/data/data_source/booking_data_source.dart';
@@ -9,15 +10,10 @@ import '../utils/network/dio.dart';
 class BookingBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut(
-      () => BookingController(
-        BookingUseCase(
-          BookingRepositoryImpl(
-            BookingDataSource(Get.find<DioClientService>()),
-          ),
-        ),
-      ),
-      fenix: true,
+    final useCase = BookingUseCase(
+      BookingRepositoryImpl(BookingDataSource(Get.find<DioClientService>())),
     );
+    Get.lazyPut(() => BookingController(useCase), fenix: true);
+    Get.lazyPut(() => CreateBookingController(useCase), fenix: true);
   }
 }

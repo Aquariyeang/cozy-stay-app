@@ -23,4 +23,17 @@ class BookingDataSource {
       throw Exception(e);
     }
   }
+
+  Future<ResponseModel> createBooking(FormData bookingData) async {
+    try {
+      final response = await _dioClientService.dio.post(
+        ApiRoute.createBooking,
+        data: bookingData,
+      );
+      return ResponseModel.fromJson(response.data);
+    } catch (e) {
+      showErrorDialog(Get.context!, e.toString());
+      throw Exception(e);
+    }
+  }
 }

@@ -20,4 +20,7 @@ class MyColor {
   static Color dark2 = Color(0xff09090A);
   static const Color black = Color(0xff000000);
   static Color white = Color(0xffffffff);
+
+  //------------------Stroke Colors-------------------------//
+  static Color blueBerryStroke = Color(0xff7F8FA6).withOpacity(0.3);
 }

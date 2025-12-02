@@ -9,4 +9,8 @@ class BookingUseCase {
   Future<ResponseEntity> checkAvailability(FormData bookingData) async {
     return await _repository.checkAvailability(bookingData);
   }
+
+  Future<ResponseEntity> createBooking({required FormData bookingData}) async {
+    return await _repository.createBooking(bookingData);
+  }
 }

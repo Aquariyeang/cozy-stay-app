@@ -37,7 +37,7 @@ class BookingPage extends StatelessWidget {
               PriceSummaryCard(
                 discount: roomType.discountPercentage,
                 price: roomType.unitPrice,
-                roomTypeId: roomTypeDetailDataEntity.data.id,
+                roomTypeDetailDataEntity: roomTypeDetailDataEntity,
               ),
               SizedBox(height: 200),
             ],

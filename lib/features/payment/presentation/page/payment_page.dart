@@ -1,0 +1,85 @@
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
+import 'package:cozy_stay/core/utils/constants/enum.dart';
+import 'package:cozy_stay/core/utils/constants/images.dart';
+import 'package:cozy_stay/core/widgets/button/primary_button.dart';
+import 'package:cozy_stay/core/widgets/curve_edge/curve_image.dart';
+import 'package:cozy_stay/core/widgets/spacing/spacing.dart';
+import 'package:cozy_stay/core/widgets/templates/primary_layout.dart';
+import 'package:cozy_stay/core/widgets/text/heading_title.dart';
+import 'package:cozy_stay/features/payment/presentation/widgets/payment_method_tile.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../controllers/payment_controller.dart';
+
+class PaymentPage extends StatelessWidget {
+  PaymentPage({super.key});
+
+  final abaIndex = 0;
+  final acledaIndex = 1;
+  final paypalIndex = 2;
+  final paymentController = Get.find<PaymentController>();
+
+  @override
+  Widget build(BuildContext context) {
+    return MyPrimaryLayout(
+      showBackIcon: true,
+      curveImage: MyCurveImage(
+        imageType: ImageType.asset,
+        image: MyImageAsset.angkor,
+        fit: BoxFit.cover,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            HeadingTitle(title: "Payment Method"),
+            SpaceY(height: CustomSpacing.defaultSpacing),
+            Obx(() {
+              final selectedIndex = paymentController.selectedIndex.value;
+              return Column(
+                children: [
+                  PaymentMethodTile(
+                    index: abaIndex,
+                    assetLogo: LogoAsset.abaLogo,
+                    bankName: "ABA Bank",
+                    onTap: () {
+                      paymentController.onSelectedIndex(abaIndex);
+                    },
+                  ),
+                  SpaceY(height: CustomSpacing.defaultSpacing),
+                  PaymentMethodTile(
+                    index: acledaIndex,
+                    assetLogo: LogoAsset.acledaLogo,
+                    bankName: "ACLEDA",
+                    onTap: () {
+                      paymentController.onSelectedIndex(acledaIndex);
+                    },
+                  ),
+                  SpaceY(height: CustomSpacing.defaultSpacing),
+                  PaymentMethodTile(
+                    index: paypalIndex,
+                    assetLogo: LogoAsset.paypalLogo,
+                    bankName: "Pay Pal",
+                    onTap: () {
+                      paymentController.onSelectedIndex(paypalIndex);
+                    },
+                  ),
+                ],
+              );
+            }),
+            SpaceY(height: 70),
+            SizedBox(
+              width: double.infinity,
+              child: PrimaryButton(
+                buttonTitle: "Pay Now",
+                padding: PaddingCustom.lgButtonPadding,
+                onPressed: () {},
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

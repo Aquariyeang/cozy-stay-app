@@ -24,11 +24,11 @@ class PaddingCustom {
   static EdgeInsets xlPadding = EdgeInsets.all(16);
   static EdgeInsets xxlPadding = EdgeInsets.all(25);
 
-  static EdgeInsets lgButtonPadding = EdgeInsets.symmetric(
+  static const EdgeInsets lgButtonPadding = EdgeInsets.symmetric(
     vertical: 16,
     horizontal: 20,
   );
-  static EdgeInsets mdButtonPadding = EdgeInsets.symmetric(
+  static const EdgeInsets mdButtonPadding = EdgeInsets.symmetric(
     vertical: 12,
     horizontal: 16,
   );
@@ -63,4 +63,5 @@ class CustomSizing {
 
 class CustomSpacing {
   static const double gridSpacing = 8;
+  static const double defaultSpacing = 15;
 }

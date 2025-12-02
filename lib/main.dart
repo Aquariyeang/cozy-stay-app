@@ -16,8 +16,6 @@ import 'features/hotel_detail/data/data_source/hotel_detail_data_source.dart';
 void main() async {
   await dotenv.load(fileName: ".env");
   Get.put(DioClientService());
-  final test = HotelDetailDataSource(Get.find<DioClientService>());
-  print("main function running");
   await GetStorage.init();
   Get.put(ThemeController());
   runApp(MyApp());

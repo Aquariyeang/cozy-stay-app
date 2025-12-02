@@ -8,6 +8,11 @@ class DioClientService {
         baseUrl: dotenv.env['API_BASE_URL'].toString(),
         connectTimeout: const Duration(seconds: 20),
         receiveTimeout: const Duration(seconds: 20),
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': 'Bearer ${dotenv.env['API_TOKEN']}',
+        },
       ),
     );
   }

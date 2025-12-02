@@ -6,4 +6,5 @@ class ApiRoute {
   static String getAllRoomTypesByHotelId(int id) => "/hotel/${id}/room-type";
   static String getRoomTypeDetail(int id) => "/hotel/room-type/${id}";
   static String checkAvailability = "/check-availability";
+  static String createBooking = "/booking";
 }

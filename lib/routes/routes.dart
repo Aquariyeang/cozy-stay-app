@@ -9,4 +9,5 @@ class MyRoute {
   static String save = "/save";
   static String profile = "/profile";
   static const String roomTypeDetail = "/room-type-detail";
+  static const String payment = "/payment";
 }

@@ -13,8 +13,8 @@ class BookingRepositoryImpl implements BookingRepository {
   }
 
   @override
-  Future<void> createBooking(int roomId, FormData bookingData) {
-    // TODO: implement createBooking
-    throw UnimplementedError();
+  Future<ResponseEntity> createBooking(FormData bookingData) async {
+    final response = await _bookingDataSource.createBooking(bookingData);
+    return response;
   }
 }
