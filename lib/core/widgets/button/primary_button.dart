@@ -12,10 +12,12 @@ class PrimaryButton extends StatelessWidget {
     this.color = Colors.white,
     this.padding = PaddingCustom.mdButtonPadding,
     this.style,
+    this.buttonColor,
   });
 
   String buttonTitle;
   Color? color;
+  Color? buttonColor;
   EdgeInsets? padding;
   void Function()? onPressed;
   TextStyle? style;
@@ -28,7 +30,10 @@ class PrimaryButton extends StatelessWidget {
         buttonTitle,
         style: style ?? context.txt.bodyMedium!.apply(color: color),
       ),
-      style: ElevatedButton.styleFrom(padding: padding),
+      style: ElevatedButton.styleFrom(
+        padding: padding,
+        backgroundColor: buttonColor,
+      ),
     );
   }
 }

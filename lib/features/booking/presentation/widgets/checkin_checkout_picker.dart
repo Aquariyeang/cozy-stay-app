@@ -42,7 +42,7 @@ class CheckInCheckOutPicker extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Pick Your Stay Dates", style: context.txt.bodyLarge),
+                Text("Pick Your Stay Dates", style: context.txt.titleSmall),
                 IconButton(
                   onPressed: () async {
                     controller.showCalendar();

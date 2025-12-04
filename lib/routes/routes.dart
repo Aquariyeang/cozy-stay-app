@@ -5,7 +5,7 @@ class MyRoute {
   static const String home = "/home";
   static const String listHotel = "/list-hotels";
   static const String hotelDetail = "/hotel-detail";
-  static String booking = '/booking_history';
+  static const String booking = '/booking_history';
   static String save = "/save";
   static String profile = "/profile";
   static const String roomTypeDetail = "/room-type-detail";

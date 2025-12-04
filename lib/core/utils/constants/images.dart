@@ -27,3 +27,13 @@ class TemporaryIcon {
   static String standard = "assets/icons/home_standard.svg";
   static String family = "assets/icons/family.svg";
 }
+
+class IconAsset {
+  static const String bed = "assets/icons/bed.svg";
+  static const String calendar = "assets/icons/Calendar_Date.svg";
+  static const String people = "assets/icons/people.svg";
+  static const String star = "assets/icons/star.svg";
+  static const String ticket = "assets/icons/ticket.svg";
+  static const String cancel = "assets/icons/x.svg";
+  static const String location = "assets/icons/location.svg";
+}

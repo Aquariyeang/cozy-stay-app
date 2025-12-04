@@ -1,0 +1,91 @@
+import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:lottie/lottie.dart';
+
+import '../../../../core/utils/constants/colors.dart';
+import '../../../../core/utils/constants/lottie.dart';
+import '../../../../core/utils/helpers/formatter.dart';
+import '../../../../core/widgets/button/full_round_outline_button.dart';
+import '../../../../core/widgets/dialogs/dialog_helper.dart';
+import '../../../../routes/routes.dart';
+import '../controllers/booking_controller.dart';
+import '../controllers/create_booking_controller.dart';
+
+class ActionButton extends StatelessWidget {
+  final BookingController bookingController = Get.find<BookingController>();
+  final CreateBookingController createBookingController =
+      Get.find<CreateBookingController>();
+  final roomTypeId;
+  final hotelId;
+  ActionButton({required this.roomTypeId, required this.hotelId});
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final response = bookingController.availabilityResponse.value;
+      if (response.success) {
+        return FullRoundOutlineButton(
+          color: MyColor.primary,
+          buttonTitle: "Checkout Now",
+          onPressed: () {
+            final bookingData = FormData.fromMap({
+              "hotel_id": hotelId,
+              "room_type_id": roomTypeId,
+              "checkin_date": Formatter.toApiDate(
+                bookingController.checkInTxtController.text,
+              ).toString(),
+              "checkout_date": Formatter.toApiDate(
+                bookingController.checkOutTxtController.text,
+              ).toString(),
+            });
+            DialogHelper.showConfirmationDialog(
+              context: context,
+              title: "Create Booking",
+              subTitle: "Please review your booking details before confirming.",
+              onConfirm: () async {
+                // Close BottomSheeet
+                Get.back();
+                DialogHelper.hideLoading();
+                //Show Confirm Dialog
+                DialogHelper.showLoadingDialog(context);
+                await Future.delayed(Duration(seconds: 10));
+                DialogHelper.hideLoading();
+                //Create Booking Controller
+                await createBookingController.createBooking(
+                  bookingData: bookingData,
+                );
+                // Go to Payment Page
+                Get.toNamed(MyRoute.payment);
+              },
+            );
+          },
+        );
+      }
+
+      // Check availability button
+      return bookingController.isLoading.value
+          ? Lottie.asset(LottieAsset.loading, height: 70, width: 70)
+          : FullRoundOutlineButton(
+              onPressed: () {
+                final bookingData = FormData.fromMap({
+                  "hotel_id": hotelId,
+                  "room_type_id": roomTypeId,
+                  "checkin_date": Formatter.toApiDate(
+                    bookingController.checkInTxtController.text,
+                  ).toString(),
+                  "checkout_date": Formatter.toApiDate(
+                    bookingController.checkOutTxtController.text,
+                  ).toString(),
+                });
+                bookingController.checkAvailability(bookingData);
+              },
+              color: MyColor.primary,
+              buttonTitle: "Check Availability",
+            );
+    });
+  }
+}

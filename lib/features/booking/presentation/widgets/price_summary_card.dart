@@ -1,4 +1,7 @@
+import 'package:cozy_stay/core/utils/constants/lottie.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/widgets/button/full_round_outline_button.dart';
+import 'package:cozy_stay/core/widgets/dialogs/dialog_helper.dart';
 import 'package:cozy_stay/core/widgets/text/heading_title.dart';
 import 'package:cozy_stay/features/booking/presentation/controllers/create_booking_controller.dart';
 import 'package:cozy_stay/routes/routes.dart';
@@ -9,6 +12,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:lottie/lottie.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/constants/shadow.dart';
@@ -17,9 +21,11 @@ import '../../../../core/utils/helpers/formatter.dart';
 import '../../../../core/utils/helpers/helper_functions.dart';
 import '../../../../core/widgets/containers/rounded_container.dart';
 import '../../../../core/widgets/spacing/spacing.dart';
+import '../../../../core/widgets/status/lottie_status.dart';
 import '../../../../core/widgets/status/status.dart';
 import '../../../room_type_detail/domain/entities/room_type_detail_data_entity.dart';
 import '../controllers/booking_controller.dart';
+import 'action_button.dart';
 
 class PriceSummaryCard extends StatelessWidget {
   final double discount, price;
@@ -35,11 +41,11 @@ class PriceSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final roomType = roomTypeDetailDataEntity.data;
     return MyRoundedContainer(
       padding: PaddingCustom.mdPadding,
       color: MyColor.white,
       boxShadow: MyShadow.shadow1,
+      border: BoxBorder.all(width: 1, color: MyColor.cloud),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -47,7 +53,21 @@ class PriceSummaryCard extends StatelessWidget {
           SpaceY(),
           _StatusMessage(),
           SpaceY(),
+          Row(
+            children: [
+              Text("Number of Nights   : "),
+              SpaceX(),
+              Obx(() {
+                return Text(
+                  "${bookingController.nights}",
+                  style: context.txt.titleMedium!.apply(color: MyColor.red),
+                );
+              }),
+            ],
+          ),
+          SpaceY(),
           if (discount != 0) _DiscountRow(discount: discount),
+
           _TotalAndActionRow(
             price: price,
             discount: discount,
@@ -67,7 +87,8 @@ class _StatusMessage extends StatelessWidget {
     return Obx(() {
       final response = bookingController.availabilityResponse.value;
       if (response.message.isEmpty) return SizedBox.shrink();
-      return StatusWidget(
+      return LottieStatus(
+        lottieAsset: response.success ? LottieAsset.thick : LottieAsset.fail,
         status: response.message,
         color: response.success ? MyColor.green : MyColor.red,
       );
@@ -115,7 +136,7 @@ class _TotalAndActionRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _TotalPrice(price: price, discount: discount),
-        _ActionButton(roomTypeId: roomTypeId, hotelId: hotelId),
+        ActionButton(roomTypeId: roomTypeId, hotelId: hotelId),
       ],
     );
   }
@@ -144,81 +165,5 @@ class _TotalPrice extends StatelessWidget {
         }),
       ],
     );
-  }
-}
-
-class _ActionButton extends StatelessWidget {
-  final BookingController bookingController = Get.find<BookingController>();
-  final CreateBookingController createBookingController =
-      Get.find<CreateBookingController>();
-  final roomTypeId;
-  final hotelId;
-  _ActionButton({required this.roomTypeId, required this.hotelId});
-
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      final response = bookingController.availabilityResponse.value;
-      // If booking is ready to checkout
-      if (response.success) {
-        return ElevatedButton(
-          onPressed: () async {
-            final bookingData = FormData.fromMap({
-              "hotel_id": hotelId,
-              "room_type_id": roomTypeId,
-              "checkin_date": Formatter.toApiDate(
-                bookingController.checkInTxtController.text,
-              ).toString(),
-              "checkout_date": Formatter.toApiDate(
-                bookingController.checkOutTxtController.text,
-              ).toString(),
-            });
-            await createBookingController.createBooking(
-              bookingData: bookingData,
-            );
-            Get.toNamed(MyRoute.payment);
-          },
-          child: Text(
-            "Checkout Now",
-            style: context.txt.bodyMedium!.apply(color: MyColor.white),
-          ),
-        );
-      }
-
-      // Check availability button
-      return ElevatedButton(
-        onPressed: () {
-          final bookingData = FormData.fromMap({
-            "hotel_id": hotelId,
-            "room_type_id": roomTypeId,
-            "checkin_date": Formatter.toApiDate(
-              bookingController.checkInTxtController.text,
-            ).toString(),
-            "checkout_date": Formatter.toApiDate(
-              bookingController.checkOutTxtController.text,
-            ).toString(),
-          });
-          // Debug: print form data
-          for (var field in bookingData.fields) {
-            print('${field.key}: ${field.value}');
-          }
-
-          bookingController.checkAvailability(bookingData);
-        },
-        child: bookingController.isLoading.value
-            ? SizedBox(
-                width: 15,
-                height: 15,
-                child: CircularProgressIndicator(
-                  color: MyColor.white,
-                  strokeWidth: 3,
-                ),
-              )
-            : Text(
-                "Check Availability",
-                style: context.txt.bodyMedium!.apply(color: MyColor.white),
-              ),
-      );
-    });
   }
 }

@@ -1,4 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cozy_stay/core/utils/constants/images.dart';
+import 'package:cozy_stay/core/widgets/icons/svg_icon.dart';
 import 'package:cozy_stay/features/room_type_detail/domain/entities/room_type_detail_data_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +35,10 @@ class BookingInfo extends StatelessWidget {
                 SpaceY(),
                 Row(
                   children: [
-                    Icon(Icons.bed),
+                    MySvgIcon(
+                      assetIcon: IconAsset.bed,
+                      size: IconSize.semiNormal,
+                    ),
                     SpaceX(),
                     Text("${roomType.numberOfBeds} Beds"),
                   ],
@@ -41,7 +46,10 @@ class BookingInfo extends StatelessWidget {
                 SpaceY(),
                 Row(
                   children: [
-                    Icon(Icons.person),
+                    MySvgIcon(
+                      assetIcon: IconAsset.people,
+                      size: IconSize.semiNormal,
+                    ),
                     SpaceX(),
                     Text("${roomType.maxGuest} (Max)"),
                   ],
@@ -49,7 +57,10 @@ class BookingInfo extends StatelessWidget {
                 SpaceY(),
                 Row(
                   children: [
-                    Icon(Icons.location_on),
+                    MySvgIcon(
+                      assetIcon: IconAsset.location,
+                      size: IconSize.semiNormal,
+                    ),
                     SpaceX(),
                     Flexible(
                       child: Text(

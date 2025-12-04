@@ -34,7 +34,7 @@ class PaymentMethodTile extends StatelessWidget {
         padding: PaddingCustom.lgPadding,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(RadiusCustom.mdRadius),
+          borderRadius: BorderRadius.circular(RadiusCustom.lgRadius),
           border: BoxBorder.all(
             color: isSelected ? MyColor.primary : MyColor.blueBerryStroke,
             width: isSelected ? 2 : 1,

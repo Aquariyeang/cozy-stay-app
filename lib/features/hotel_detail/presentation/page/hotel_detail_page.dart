@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:cozy_stay/core/widgets/appbars/tool_bar_content_widget.dart';
 import 'package:cozy_stay/features/hotel_detail/presentation/controller/hotel_detail_controllers.dart';

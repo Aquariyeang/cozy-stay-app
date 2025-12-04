@@ -1,3 +1,6 @@
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
+import 'package:cozy_stay/core/utils/constants/images.dart';
+import 'package:cozy_stay/core/widgets/icons/svg_icon.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -18,7 +21,7 @@ class BookingDetailHeader extends StatelessWidget {
           onPressed: () {
             Get.back();
           },
-          icon: Icon(Icons.cancel),
+          icon: MySvgIcon(assetIcon: IconAsset.cancel, size: IconSize.small),
         ),
       ],
     );

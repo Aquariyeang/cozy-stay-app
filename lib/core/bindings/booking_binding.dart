@@ -14,6 +14,5 @@ class BookingBinding extends Bindings {
       BookingRepositoryImpl(BookingDataSource(Get.find<DioClientService>())),
     );
     Get.lazyPut(() => BookingController(useCase), fenix: true);
-    Get.lazyPut(() => CreateBookingController(useCase), fenix: true);
   }
 }

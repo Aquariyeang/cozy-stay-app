@@ -6,7 +6,8 @@ import 'package:cozy_stay/features/payment/presentation/page/payment_page.dart';
 import 'package:cozy_stay/features/room_type_detail/presentation/page/room_type_detail_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:get/get.dart';
-import '../features/booking_history/booking_screen.dart';
+import '../core/bindings/create_booking_binding.dart';
+import '../features/booking_history/presentation/page/booking_history_page.dart';
 import '../features/main/main_binding.dart';
 import '../features/main/main_screen.dart';
 import '../features/profile/profile_screen.dart';
@@ -20,13 +21,17 @@ class AppPage {
       binding: MainBinding(),
     ),
     GetPage(name: MyRoute.home, page: () => HomePage()),
-    GetPage(name: MyRoute.booking, page: () => BookingScreen()),
+    GetPage(name: MyRoute.booking, page: () => BookingHistoryPage()),
     GetPage(name: MyRoute.save, page: () => SaveScreen()),
     GetPage(name: MyRoute.profile, page: () => ProfileScreen()),
     GetPage(
       name: MyRoute.roomTypeDetail,
       page: () => RoomTypeDetailPage(),
-      bindings: [RoomTypeDetailBinding(), BookingBinding()],
+      bindings: [
+        RoomTypeDetailBinding(),
+        BookingBinding(),
+        CreateBookingBinding(),
+      ],
     ),
     GetPage(
       name: MyRoute.payment,

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/state_manager.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/constants/shadow.dart';
@@ -15,8 +16,6 @@ import '../../../../core/widgets/spacing/spacing.dart';
 class RoomTypeBookingButton extends StatelessWidget {
   RoomTypeBookingButton({super.key, required this.roomType});
   final RoomTypeDetailDataEntity roomType;
-  final bookingController = Get.find<BookingController>();
-
   @override
   Widget build(BuildContext context) {
     return Container(

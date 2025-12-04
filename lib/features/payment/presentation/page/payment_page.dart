@@ -15,10 +15,30 @@ import '../controllers/payment_controller.dart';
 class PaymentPage extends StatelessWidget {
   PaymentPage({super.key});
 
-  final abaIndex = 0;
-  final acledaIndex = 1;
-  final paypalIndex = 2;
+  final int abaIndex = 0;
+  final int acledaIndex = 1;
+  final int paypalIndex = 2;
   final paymentController = Get.find<PaymentController>();
+  PaymentMethod selectedBank(int index) {
+    switch (index) {
+      case 0:
+        {
+          return PaymentMethod.ABA;
+        }
+      case 1:
+        {
+          return PaymentMethod.ACLEDA;
+        }
+      case 2:
+        {
+          return PaymentMethod.PAYPAL;
+        }
+      default:
+        {
+          return PaymentMethod.ABA;
+        }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +94,12 @@ class PaymentPage extends StatelessWidget {
               child: PrimaryButton(
                 buttonTitle: "Pay Now",
                 padding: PaddingCustom.lgButtonPadding,
-                onPressed: () {},
+                onPressed: () {
+                  final paymentMethod = selectedBank(
+                    paymentController.selectedIndex.value,
+                  );
+                  print(paymentMethod);
+                },
               ),
             ),
           ],

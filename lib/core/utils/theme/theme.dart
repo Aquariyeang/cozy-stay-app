@@ -1,4 +1,5 @@
 import 'package:cozy_stay/core/utils/theme/custom_theme/elvated_button_theme.dart';
+import 'package:cozy_stay/core/utils/theme/custom_theme/outline_button_theme.dart';
 import 'package:flutter/material.dart';
 
 import '../constants/colors.dart';
@@ -17,6 +18,7 @@ class MyTheme {
     textTheme: MyTextTheme.lightTextTheme(context),
     inputDecorationTheme: MyInputDecorationTheme.lightInputDecorationTheme,
     elevatedButtonTheme: MyElevatedButtonTheme.lightTheme(context),
+    outlinedButtonTheme: MyOutlineButtonTheme.lightOutline,
   );
   static ThemeData darkTheme(BuildContext context) => ThemeData(
     fontFamily: 'Outfit',
@@ -27,5 +29,6 @@ class MyTheme {
     textTheme: MyTextTheme.darkTextTheme(context),
     inputDecorationTheme: MyInputDecorationTheme.darkInputDecorationTheme,
     elevatedButtonTheme: MyElevatedButtonTheme.lightTheme(context),
+    outlinedButtonTheme: MyOutlineButtonTheme.darkOutline,
   );
 }
