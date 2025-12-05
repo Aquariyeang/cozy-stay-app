@@ -45,7 +45,7 @@ class MyBookingTabBar extends StatelessWidget implements PreferredSizeWidget {
               indicatorPadding: PaddingCustom.xsPadding,
               tabs: [
                 SegmentTab(
-                  label: "Completed ${summary["complete"]}",
+                  label: "Completed ${summary["completed"]}",
                   color: MyColor.green,
                 ),
                 SegmentTab(

@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -29,5 +30,18 @@ class MyHelperFunction {
       "December",
     ];
     return months[month - 1];
+  }
+
+  static Color getStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case "pending":
+        return MyColor.orange;
+      case "completed":
+        return MyColor.green;
+      case "canceled":
+        return MyColor.red;
+      default:
+        return Colors.blue;
+    }
   }
 }

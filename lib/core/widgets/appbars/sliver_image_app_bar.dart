@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -37,7 +38,11 @@ class SliverImageAppBar extends StatelessWidget implements PreferredSizeWidget {
         onPressed: () {
           Get.back(id: navID);
         },
-        icon: SvgPicture.asset(MyImageAsset.backIcon),
+        icon: SvgPicture.asset(
+          MyImageAsset.backIcon,
+          width: IconSize.normal,
+          height: IconSize.normal,
+        ),
       ),
       pinned: true,
       backgroundColor: MyColor.white,

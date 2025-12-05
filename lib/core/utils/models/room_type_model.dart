@@ -24,16 +24,18 @@ class RoomTypeModel extends RoomTypeEntity {
       categoryId: json['category_id'] ?? 0,
       hotelId: json['hotel_id'] ?? 0,
       name: json['name'] ?? '',
-      unitPrice: double.parse(json['unit_price']),
+      unitPrice: json['unit_price'] != null
+          ? double.parse(json['unit_price'])
+          : 0,
       maxGuest: json['max_guest'] ?? 0,
       numberOfBeds: json['number_of_beds'] ?? 0,
       description: json['description'] ?? '',
       discountPercentage: json['discount_percentage'] != null
           ? json['discount_percentage'].toDouble()
           : 0.0,
-      discountStartDate: json['discount_start_date'],
-      discountEndDate: json['discount_end_date'],
-      ratingCount: json['rating_count'],
+      discountStartDate: json['discount_start_date'] ?? "",
+      discountEndDate: json['discount_end_date'] ?? "",
+      ratingCount: json['rating_count'] ?? 0,
       primaryImage: ImageModel.fromJson(json['primary_image'] ?? {}),
     );
   }

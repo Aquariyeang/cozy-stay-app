@@ -8,4 +8,5 @@ class ApiRoute {
   static String checkAvailability = "/check-availability";
   static String createBooking = "/booking";
   static String getBookingHistory = "/booking/history";
+  static String getBookingDetail(int bookingId) => "/booking/${bookingId}";
 }

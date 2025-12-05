@@ -3,9 +3,10 @@ import '../../domain/entities/booking_history_entity.dart';
 
 class BookingHistoryModel extends BookingHistoryEntity {
   BookingHistoryModel({
-    required Map<String, List<BookingItemEntity>> bookings,
-    required Map<String, int> summary,
-  }) : super(bookings: bookings, summary: summary);
+    required super.bookings,
+    required super.summary,
+    required super.count,
+  });
 
   factory BookingHistoryModel.fromJson(Map<String, dynamic> json) {
     Map<String, List<BookingItemEntity>> bookingsMap = {};
@@ -31,7 +32,12 @@ class BookingHistoryModel extends BookingHistoryEntity {
     (json['summary'] as Map<String, dynamic>).forEach((key, value) {
       summaryMap[key] = value as int;
     });
+    int count = json['count'];
 
-    return BookingHistoryModel(bookings: bookingsMap, summary: summaryMap);
+    return BookingHistoryModel(
+      bookings: bookingsMap,
+      summary: summaryMap,
+      count: count,
+    );
   }
 }

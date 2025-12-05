@@ -10,6 +10,7 @@ class BookingHistoryController extends GetxController {
   Rx<BookingHistoryEntity> bookingHistory = BookingHistoryEntity(
     bookings: {},
     summary: {},
+    count: 0,
   ).obs;
 
   Future<void> getBookingHistory() async {

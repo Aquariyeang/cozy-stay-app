@@ -7,6 +7,7 @@ import 'package:cozy_stay/core/widgets/spacing/spacing.dart';
 import 'package:cozy_stay/core/widgets/templates/primary_layout.dart';
 import 'package:cozy_stay/core/widgets/text/heading_title.dart';
 import 'package:cozy_stay/features/payment/presentation/widgets/payment_method_tile.dart';
+import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -98,7 +99,9 @@ class PaymentPage extends StatelessWidget {
                   final paymentMethod = selectedBank(
                     paymentController.selectedIndex.value,
                   );
-                  print(paymentMethod);
+                  if (paymentMethod == PaymentMethod.PAYPAL) {
+                    Get.toNamed(MyRoute.paypal);
+                  }
                 },
               ),
             ),

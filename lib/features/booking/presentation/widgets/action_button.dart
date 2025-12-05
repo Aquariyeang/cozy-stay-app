@@ -1,3 +1,4 @@
+import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -60,6 +61,7 @@ class ActionButton extends StatelessWidget {
                 );
                 // Go to Payment Page
                 Get.toNamed(MyRoute.payment);
+                Get.find<BookingHistoryController>().getBookingHistory();
               },
             );
           },

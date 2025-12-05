@@ -63,5 +63,8 @@ class CustomSizing {
 
 class CustomSpacing {
   static const double gridSpacing = 8;
+  static double xsSpacing = 3;
+  static double smallSpacing = 6;
+  static double mediumSpacing = 10;
   static const double defaultSpacing = 15;
 }

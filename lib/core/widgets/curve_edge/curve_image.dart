@@ -18,7 +18,7 @@ class MyCurveImage extends StatelessWidget {
     this.fit,
     this.border,
     this.applyImageRadius = true,
-    this.borderRadius = 12,
+    this.borderRadius = 0,
     this.image,
     this.bytes,
   });

@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/utils/constants/shadow.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +42,10 @@ class ToolBarContentWidget extends StatelessWidget implements PreferredSize {
                 onPressed: () {
                   Get.back(id: navId);
                 },
-                icon: MySvgIcon(assetIcon: MyImageAsset.backIcon),
+                icon: MySvgIcon(
+                  assetIcon: MyImageAsset.backIcon,
+                  size: IconSize.normal,
+                ),
               ),
               SpaceX(width: 20.scale(context)),
               iShow

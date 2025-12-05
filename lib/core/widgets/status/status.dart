@@ -16,12 +16,17 @@ class StatusWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      alignment: Alignment.center,
       padding: padding,
       decoration: BoxDecoration(
         color: color?.withOpacity(0.1),
         borderRadius: BorderRadius.circular(100),
       ),
-      child: Text(status, style: context.txt.bodyMedium!.apply(color: color)),
+      child: Text(
+        status,
+        style: context.txt.bodyMedium!.apply(color: color),
+        maxLines: 1,
+      ),
     );
   }
 }

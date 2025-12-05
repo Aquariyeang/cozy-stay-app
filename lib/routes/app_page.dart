@@ -3,6 +3,7 @@ import 'package:cozy_stay/core/bindings/payment_binding.dart';
 import 'package:cozy_stay/core/bindings/room_type_detail_binding.dart';
 import 'package:cozy_stay/features/home/presentation/page/home_page.dart';
 import 'package:cozy_stay/features/payment/presentation/page/payment_page.dart';
+import 'package:cozy_stay/features/payment/presentation/page/paypal_screen.dart';
 import 'package:cozy_stay/features/room_type_detail/presentation/page/room_type_detail_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:get/get.dart';
@@ -38,5 +39,6 @@ class AppPage {
       binding: PaymentBinding(),
       page: () => PaymentPage(),
     ),
+    GetPage(name: MyRoute.paypal, page: () => PaypalScreen()),
   ];
 }

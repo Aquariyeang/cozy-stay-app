@@ -31,7 +31,7 @@ class ListCompletedBookingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<BookingItemEntity>? item =
-        bookingHistoryController.bookingHistory.value.bookings['complete'];
+        bookingHistoryController.bookingHistory.value.bookings['completed'];
 
     if (item == null || item.isEmpty) {
       return Center(child: Text('No pending bookings.'));

@@ -1,3 +1,5 @@
+import 'package:cozy_stay/core/bindings/booking_detail_binding.dart';
+import 'package:cozy_stay/features/booking_detail/presentation/page/booking_detail_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -24,6 +26,16 @@ class BookingRoutes extends StatelessWidget {
                 settings: setting,
                 binding: BookingHistoryBinding(),
                 page: () => BookingHistoryPage(),
+              );
+            }
+          case MyRoute.bookingDetail:
+            {
+              return GetPageRoute(
+                settings: setting,
+                binding: BookingDetailBinding(),
+                page: () => BookingDetailPage(
+                  arguments: setting.arguments as Map<String, dynamic>,
+                ),
               );
             }
         }
