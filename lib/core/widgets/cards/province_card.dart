@@ -28,6 +28,7 @@ class ProvinceCard extends StatelessWidget {
             imageUrl: imageUrl,
             fit: BoxFit.cover,
             width: double.infinity,
+            height: 200.scale(context),
           ),
           Positioned(
             right: 0,

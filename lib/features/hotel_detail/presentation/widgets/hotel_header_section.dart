@@ -54,6 +54,7 @@ class HotelHeaderSection extends StatelessWidget {
                       ),
                       child: Text(hotelName, style: context.txt.titleLarge),
                     ),
+                    SizedBox(width: 900, child: Divider()),
                   ],
                 ),
               ),

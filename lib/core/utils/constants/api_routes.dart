@@ -9,4 +9,7 @@ class ApiRoute {
   static String createBooking = "/booking";
   static String getBookingHistory = "/booking/history";
   static String getBookingDetail(int bookingId) => "/booking/${bookingId}";
+  static String createPayment(int bookingId) => "/paypal/create/${bookingId}";
+  static String checkingPaymentStatus(int bookingId) =>
+      "/paypal/checking-payment-status/${bookingId}";
 }

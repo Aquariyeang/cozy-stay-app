@@ -25,20 +25,11 @@ class AppPage {
     GetPage(name: MyRoute.booking, page: () => BookingHistoryPage()),
     GetPage(name: MyRoute.save, page: () => SaveScreen()),
     GetPage(name: MyRoute.profile, page: () => ProfileScreen()),
-    GetPage(
-      name: MyRoute.roomTypeDetail,
-      page: () => RoomTypeDetailPage(),
-      bindings: [
-        RoomTypeDetailBinding(),
-        BookingBinding(),
-        CreateBookingBinding(),
-      ],
-    ),
+
     GetPage(
       name: MyRoute.payment,
       binding: PaymentBinding(),
       page: () => PaymentPage(),
     ),
-    GetPage(name: MyRoute.paypal, page: () => PaypalScreen()),
   ];
 }

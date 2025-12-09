@@ -10,10 +10,13 @@ import '../../features/room_type_detail/domain/use_case/room_type_detail_use_cas
 import '../utils/network/dio.dart';
 
 class RoomTypeDetailBinding extends Bindings {
+  int id;
   @override
+  RoomTypeDetailBinding({required this.id});
   void dependencies() {
     Get.lazyPut(
       () => RoomTypeDetailController(
+        id: id,
         RoomTypeDetailUseCase(
           RoomTypeDetailRepositoryImpl(
             RoomTypeDetailDataSource(Get.find<DioClientService>()),

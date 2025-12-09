@@ -8,13 +8,13 @@ class BookingEntity {
   final DateTime checkoutDate;
   final double totalAmount;
   final String status;
-  final String expiresAt;
+  final DateTime? expiresAt;
   final String? qrCode;
   final String? verificationCode;
   final bool isVerified;
   final DateTime? verifiedAt;
   final bool isRated;
-  final RoomTypeEntity roomType;
+  final int roomTypeId;
 
   BookingEntity({
     required this.id,
@@ -30,6 +30,6 @@ class BookingEntity {
     required this.isVerified,
     this.verifiedAt,
     required this.isRated,
-    required this.roomType,
+    required this.roomTypeId,
   });
 }

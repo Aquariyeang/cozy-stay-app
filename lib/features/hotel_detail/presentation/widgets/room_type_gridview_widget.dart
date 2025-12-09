@@ -49,10 +49,11 @@ class RoomTypeGridviewWidget extends StatelessWidget {
               maxGuest: item.maxGuest.toString(),
               beds: item.numberOfBeds.toString(),
               price: item.unitPrice,
-              discount: item.discountPercentage!,
+              discount: item.discountPercentage,
               onTap: () {
                 Get.toNamed(
                   MyRoute.roomTypeDetail,
+                  id: MyNavIDs.home,
                   arguments: {'id': item.id, 'name': item.name},
                 );
               },

@@ -30,7 +30,7 @@ class PaddingCustom {
   );
   static const EdgeInsets mdButtonPadding = EdgeInsets.symmetric(
     vertical: 12,
-    horizontal: 16,
+    horizontal: 20,
   );
   static EdgeInsets smButtonPadding = EdgeInsets.symmetric(
     vertical: 8,

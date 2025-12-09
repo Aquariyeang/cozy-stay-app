@@ -1,11 +1,16 @@
+import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import '../../utils/constants/images.dart';
 import '../../utils/extensions/size_ext.dart';
 import 'menu/sidebar_menu_item.dart';
 
 class MySideBar extends StatelessWidget {
-  const MySideBar({super.key});
+  MySideBar({super.key});
+  final bookingHistoryController = Get.find<BookingHistoryController>();
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +26,7 @@ class MySideBar extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   //--------------Home----------------//
                   SideBarMenuItem(
@@ -30,13 +36,16 @@ class MySideBar extends StatelessWidget {
                     index: 0,
                   ),
                   //--------------Booking----------------//
-                  SideBarMenuItem(
-                    iconSize: 20.scale(context),
-                    badgeCount: 12,
-                    index: 1,
-                    title: "Booking",
-                    assetIcon: MyImageAsset.booking,
-                  ),
+                  Obx(() {
+                    return SideBarMenuItem(
+                      iconSize: 20.scale(context),
+                      badgeCount:
+                          bookingHistoryController.bookingHistory.value.count,
+                      index: 1,
+                      title: "Booking",
+                      assetIcon: MyImageAsset.booking,
+                    );
+                  }),
                   //--------------Save----------------//
                   SideBarMenuItem(
                     iconSize: 20.scale(context),

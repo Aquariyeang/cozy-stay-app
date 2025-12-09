@@ -29,12 +29,19 @@ class BookingHistoryCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisAlignment: MainAxisAlignment.spaceBetween, // fill height
         children: [
-          Row(
-            spacing: CommonSize.lg,
-            children: [
-              CardImage(booking: booking),
-              HistoryCardInfo(booking: booking, showRating: showRating),
-            ],
+          Expanded(
+            child: Row(
+              spacing: CommonSize.lg,
+              children: [
+                CardImage(booking: booking),
+                Expanded(
+                  child: HistoryCardInfo(
+                    booking: booking,
+                    showRating: showRating,
+                  ),
+                ),
+              ],
+            ),
           ),
           ViewDetailButton(booking: booking),
 

@@ -12,7 +12,6 @@ import '../../../../core/widgets/spacing/spacing.dart';
 class BookingPage extends StatelessWidget {
   BookingPage({super.key, required this.roomTypeDetailDataEntity});
   RoomTypeDetailDataEntity roomTypeDetailDataEntity;
-
   @override
   Widget build(BuildContext context) {
     final roomType = roomTypeDetailDataEntity.data;
@@ -39,7 +38,7 @@ class BookingPage extends StatelessWidget {
                 price: roomType.unitPrice,
                 roomTypeDetailDataEntity: roomTypeDetailDataEntity,
               ),
-              SizedBox(height: 200),
+              SizedBox(height: 50),
             ],
           ),
         ),

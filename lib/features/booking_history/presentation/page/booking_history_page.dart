@@ -1,6 +1,7 @@
 import 'package:cozy_stay/features/booking_history/presentation/page/list_pending_bookings_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 
@@ -22,13 +23,22 @@ class BookingHistoryPage extends StatelessWidget {
         appBar: MyBookingTabBar(),
         body: Padding(
           padding: EdgeInsets.only(top: MyCalculator.getScreenHeight(4)),
-          child: TabBarView(
-            children: [
-              ListCompletedBookingsScreen(),
-              ListPendingBookingsScreen(),
-              ListCanceledBookingsScreen(),
-            ],
-          ),
+          child: Obx(() {
+            final isLoading = bookingHistoryController.isLoading.value;
+            return TabBarView(
+              children: [
+                !isLoading
+                    ? ListCompletedBookingsScreen()
+                    : Center(child: CircularProgressIndicator()),
+                !isLoading
+                    ? ListPendingBookingsScreen()
+                    : Center(child: CircularProgressIndicator()),
+                !isLoading
+                    ? ListCanceledBookingsScreen()
+                    : Center(child: CircularProgressIndicator()),
+              ],
+            );
+          }),
         ),
       ),
     );

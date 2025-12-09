@@ -13,7 +13,7 @@ class MyTheme {
     fontFamily: 'Outfit',
     brightness: Brightness.light,
     drawerTheme: MyDrawerTheme.lightDrawerTheme,
-    scaffoldBackgroundColor: MyColor.lynxWhite,
+    scaffoldBackgroundColor: MyColor.white,
     appBarTheme: MyAppBarTheme.lightAppBarTheme,
     textTheme: MyTextTheme.lightTextTheme(context),
     inputDecorationTheme: MyInputDecorationTheme.lightInputDecorationTheme,

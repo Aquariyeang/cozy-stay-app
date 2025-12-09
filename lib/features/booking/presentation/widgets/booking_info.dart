@@ -20,9 +20,12 @@ class BookingInfo extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Flexible(
-          child: CachedNetworkImage(
-            imageUrl: images.primary.first.imageUrl,
-            fit: BoxFit.cover,
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: CachedNetworkImage(
+              imageUrl: images.primary.first.imageUrl,
+              fit: BoxFit.cover,
+            ),
           ),
         ),
         Expanded(

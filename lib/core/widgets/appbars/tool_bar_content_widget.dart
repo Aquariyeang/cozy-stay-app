@@ -44,7 +44,7 @@ class ToolBarContentWidget extends StatelessWidget implements PreferredSize {
                 },
                 icon: MySvgIcon(
                   assetIcon: MyImageAsset.backIcon,
-                  size: IconSize.normal,
+                  size: IconSize.semiBig,
                 ),
               ),
               SpaceX(width: 20.scale(context)),

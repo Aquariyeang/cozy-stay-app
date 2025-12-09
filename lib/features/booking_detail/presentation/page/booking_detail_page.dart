@@ -1,33 +1,19 @@
-import 'dart:convert';
-
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:cozy_stay/core/utils/constants/enum.dart';
 import 'package:cozy_stay/core/utils/constants/images.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
-import 'package:cozy_stay/core/utils/extensions/text_theme_ext.dart';
-import 'package:cozy_stay/core/utils/helpers/formatter.dart';
-import 'package:cozy_stay/core/utils/helpers/helper_functions.dart';
-import 'package:cozy_stay/core/utils/helpers/text_formatter.dart';
-import 'package:cozy_stay/core/widgets/appbars/background_image_appbar.dart';
 import 'package:cozy_stay/core/widgets/button/primary_button.dart';
 import 'package:cozy_stay/core/widgets/containers/rounded_container.dart';
-import 'package:cozy_stay/core/widgets/curve_edge/curve_image.dart';
-import 'package:cozy_stay/core/widgets/icons/icon_tile.dart';
-import 'package:cozy_stay/core/widgets/icons/svg_icon.dart';
 import 'package:cozy_stay/core/widgets/images/rounded_image.dart';
-import 'package:cozy_stay/core/widgets/status/status.dart';
-import 'package:cozy_stay/core/widgets/templates/primary_layout.dart';
-import 'package:cozy_stay/features/booking_detail/domain/entities/booking_detail_entity.dart';
-import 'package:cozy_stay/features/booking_detail/presentation/widgets/info_tile.dart';
+import 'package:cozy_stay/core/widgets/spacing/spacing.dart';
 import 'package:cozy_stay/routes/routes.dart';
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-
 import '../../../../core/utils/helpers/size_calculator.dart';
+import '../../../../core/widgets/appbars/tool_bar_content_widget.dart';
 import '../../../../core/widgets/dash/horizontal_dash_line.dart';
 import '../../../../core/widgets/text/text_tile.dart';
 import '../controllers/booking_detail_controller.dart';
@@ -57,90 +43,100 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                BackgroundImageAppbar(navId: MyNavIDs.booking),
-                Obx(() {
-                  final isLoading = bookingDetailController.isLoading.value;
-                  if (isLoading) return CircularProgressIndicator();
-                  final bookingDetail = bookingDetailController.bookingDetail;
-                  return Transform.translate(
-                    offset: const Offset(0, 100),
-                    child: MyRoundedContainer(
-                      margin: EdgeInsets.symmetric(horizontal: 10),
-                      color: MyColor.white,
-                      child: Padding(
-                        padding: PaddingCustom.xsPadding,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          spacing: CustomSpacing.defaultSpacing,
-                          children: [
-                            HeaderSection(),
-                            HorizontalDash(
-                              color: MyColor.primary,
-                              height: 1,
-                              dashWidth: 10,
-                              dashGap: 4,
-                            ),
+      extendBody: true,
+      extendBodyBehindAppBar: true,
+      appBar: ToolBarContentWidget(
+        controller: bookingDetailController.toolBarContentController,
+        title: 'Booking Detail',
+        navId: MyNavIDs.booking,
+      ),
+      body: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          AspectRatio(
+            aspectRatio: 16 / 7,
+            child: Image.asset(MyImageAsset.angkor, fit: BoxFit.cover),
+          ),
+          SingleChildScrollView(
+            controller: bookingDetailController.scrollController,
+            child: Padding(
+              padding: EdgeInsets.only(top: 100, bottom: 20),
+              child: Obx(() {
+                final isLoading = bookingDetailController.isLoading.value;
+                if (isLoading)
+                  return Center(child: CircularProgressIndicator());
 
-                            RoomTypeInfo(
-                              primaryImage: primaryImage,
-                              bookingDetail: bookingDetail,
-                            ),
+                final bookingDetail = bookingDetailController.bookingDetail;
 
-                            UserBookingDetailInfo(bookingDetail: bookingDetail),
-                            PriceSection(bookingDetail: bookingDetail),
-                            stringToBookingStatus(bookingDetail.status) ==
-                                    BookingStatus.PENDING
-                                ? SizedBox(
-                                    width: double.infinity,
-                                    child: PrimaryButton(
-                                      onPressed: () {
-                                        print("On ress");
-                                        Get.toNamed(
-                                          MyRoute.payment,
-                                          arguments: {'bookingId': bookingId},
-                                        );
-                                      },
-                                      buttonTitle: "Pay Now",
-                                    ),
-                                  )
-                                : SizedBox.shrink(),
-
-                            !bookingDetail.qrCode.isNull
-                                ? RoundedImage(
-                                    width: 100,
-                                    height: 100,
-                                    padding: 0,
-                                    borderRadius: 0,
-                                    fit: BoxFit.cover,
-                                    imageType: ImageType.network,
-                                    image: bookingDetail.qrCode,
-                                  )
-                                : SizedBox.shrink(),
-                            SizedBox(height: 10),
-                            HorizontalDash(
-                              color: MyColor.primary,
-                              height: 1,
-                              dashWidth: 10,
-                              dashGap: 4,
-                            ),
-                            SizedBox(height: 20),
-                          ],
+                return MyRoundedContainer(
+                  margin: EdgeInsets.symmetric(horizontal: 10),
+                  color: MyColor.white,
+                  child: Padding(
+                    padding: PaddingCustom.xsPadding,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: CustomSpacing.defaultSpacing,
+                      children: [
+                        HeaderSection(),
+                        HorizontalDash(
+                          color: MyColor.primary,
+                          height: 1,
+                          dashWidth: 10,
+                          dashGap: 4,
                         ),
-                      ),
+
+                        RoomTypeInfo(
+                          primaryImage: primaryImage,
+                          bookingDetail: bookingDetail,
+                        ),
+
+                        UserBookingDetailInfo(bookingDetail: bookingDetail),
+
+                        PriceSection(bookingDetail: bookingDetail),
+
+                        if (stringToBookingStatus(bookingDetail.status) ==
+                            BookingStatus.PENDING)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              PrimaryButton(
+                                onPressed: () {
+                                  Get.toNamed(
+                                    MyRoute.payment,
+                                    arguments: {'bookingId': bookingId},
+                                  );
+                                },
+                                buttonTitle: "Pay Now",
+                              ),
+                            ],
+                          ),
+
+                        if (!bookingDetail.qrCode.isNull)
+                          RoundedImage(
+                            width: 100,
+                            height: 100,
+                            padding: 0,
+                            borderRadius: 0,
+                            fit: BoxFit.cover,
+                            imageType: ImageType.network,
+                            image: bookingDetail.qrCode,
+                          ),
+
+                        HorizontalDash(
+                          color: MyColor.primary,
+                          height: 1,
+                          dashWidth: 10,
+                          dashGap: 4,
+                        ),
+                        SpaceY(),
+                      ],
                     ),
-                  );
-                }),
-              ],
+                  ),
+                );
+              }),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

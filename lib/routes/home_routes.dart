@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/default_route.dart';
+import '../core/bindings/booking_binding.dart';
+import '../core/bindings/create_booking_binding.dart';
 import '../core/bindings/hotel_detail_binding.dart';
 import '../core/bindings/room_type_detail_binding.dart';
 import '../features/home/presentation/page/home_page.dart';
@@ -70,21 +72,26 @@ class HomeRoutes extends StatelessWidget {
                 page: () => PaymentPage(),
               );
             }
-          // case MyRoute.roomTypeDetail:
-          //   {
-          //     return GetPageRoute(
-          //       settings: settings,
-          //       binding: RoomTypeDetailBinding(),
-          //       page: () => RoomTypeDetailPage(
-          //         id: settings.arguments is Map
-          //             ? (settings.arguments as Map)['id']
-          //             : 0,
-          //         name: settings.arguments is Map
-          //             ? (settings.arguments as Map)['name']
-          //             : '',
-          //       ),
-          //     );
-          //   }
+          case MyRoute.roomTypeDetail:
+            {
+              return GetPageRoute(
+                settings: settings,
+                bindings: [
+                  RoomTypeDetailBinding(
+                    id: settings.arguments is Map
+                        ? (settings.arguments as Map)['id']
+                        : '',
+                  ),
+                  BookingBinding(),
+                  CreateBookingBinding(),
+                ],
+                page: () => RoomTypeDetailPage(
+                  name: settings.arguments is Map
+                      ? (settings.arguments as Map)['name']
+                      : '',
+                ),
+              );
+            }
         }
         return null;
       },

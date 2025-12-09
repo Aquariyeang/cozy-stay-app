@@ -26,17 +26,12 @@ class RatingWidget extends StatelessWidget {
         color: MyColor.lynxWhite,
         radius: RadiusCustom.smRadius,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisSize: MainAxisSize.min,
+          spacing: CustomSpacing.mediumSpacing,
           children: List.generate(5, (index) {
-            return Row(
-              children: [
-                SpaceX(width: 5),
-                MySvgIcon(
-                  assetIcon: IconAsset.star,
-                  size: IconSize.small.scale(context),
-                ),
-                SpaceX(width: 5),
-              ],
+            return MySvgIcon(
+              assetIcon: IconAsset.star,
+              size: IconSize.small.scale(context),
             );
           }),
         ),

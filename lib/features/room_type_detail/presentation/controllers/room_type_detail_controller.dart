@@ -6,7 +6,8 @@ import '../../domain/use_case/room_type_detail_use_case.dart';
 
 class RoomTypeDetailController extends GetxController {
   final RoomTypeDetailUseCase _useCase;
-  RoomTypeDetailController(this._useCase);
+  int id;
+  RoomTypeDetailController(this._useCase, {required this.id});
   //-----------------------------------------//
   late ScrollController scrollController;
   late ToolBarContentController toolbar;
@@ -33,5 +34,17 @@ class RoomTypeDetailController extends GetxController {
         toolbar.isShowToolBarContent(false);
       }
     });
+  }
+
+  @override
+  void onInit() {
+    addScrollListener();
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
+    getRoomTypeDetail(id: id);
+    super.onReady();
   }
 }

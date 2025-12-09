@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/extensions/text_theme_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -266,17 +267,11 @@ class NavigationView extends StatelessWidget {
                                       const SizedBox(height: 4),
                                       Text(
                                         e.title,
-                                        style:
-                                            titleTextStyle ??
-                                            TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: isSelected
-                                                  ? FontWeight.bold
-                                                  : FontWeight.normal,
-                                              color: isSelected
-                                                  ? (color ?? _defaultColor)
-                                                  : Colors.grey,
-                                            ),
+                                        style: context.txt.bodyMedium!.apply(
+                                          color: isSelected
+                                              ? MyColor.primary
+                                              : MyColor.blueBerrySoda,
+                                        ),
                                       ),
                                     ],
                                   ),

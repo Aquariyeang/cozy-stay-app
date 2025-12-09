@@ -51,6 +51,7 @@ class SliverProvinceGridWidget extends StatelessWidget {
               return ShimmerWidget(radius: 0);
             }
           },
+
           childCount:
               controller.provinceList.length +
               ((controller.isLoadingMore.value && controller.hasMoreData.value)

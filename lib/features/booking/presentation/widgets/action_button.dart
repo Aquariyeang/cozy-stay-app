@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
@@ -53,14 +54,17 @@ class ActionButton extends StatelessWidget {
                 DialogHelper.hideLoading();
                 //Show Confirm Dialog
                 DialogHelper.showLoadingDialog(context);
-                await Future.delayed(Duration(seconds: 10));
+                await Future.delayed(Duration(seconds: 4));
                 DialogHelper.hideLoading();
                 //Create Booking Controller
                 await createBookingController.createBooking(
                   bookingData: bookingData,
                 );
                 // Go to Payment Page
-                Get.toNamed(MyRoute.payment);
+                Get.toNamed(
+                  MyRoute.payment,
+                  arguments: {"bookingId": createBookingController.bookingId},
+                );
                 Get.find<BookingHistoryController>().getBookingHistory();
               },
             );

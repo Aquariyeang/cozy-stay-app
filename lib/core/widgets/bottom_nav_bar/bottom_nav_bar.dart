@@ -20,9 +20,6 @@ class MyMainBottomNavBar extends StatelessWidget {
     return Obx(() {
       final count = bookingHistoryController.bookingHistory.value.count;
       return NavigationView(
-        titleTextStyle: context.txt.bodyLarge!.apply(
-          color: MyColor.blueBerrySoda,
-        ),
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         color: MyColor.primary,
         onChangePage: (e) {

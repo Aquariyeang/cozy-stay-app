@@ -31,6 +31,7 @@ class RoomTypeBookingButton extends StatelessWidget {
             onPressed: () {
               Get.bottomSheet(
                 BookingPage(roomTypeDetailDataEntity: roomType),
+
                 isScrollControlled: true,
                 isDismissible: false,
                 backgroundColor: Colors.transparent,

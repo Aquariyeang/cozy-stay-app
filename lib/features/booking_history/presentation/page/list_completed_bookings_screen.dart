@@ -37,6 +37,10 @@ class ListCompletedBookingsScreen extends StatelessWidget {
       return Center(child: Text('No pending bookings.'));
     }
 
+    if (bookingHistoryController.isLoading.value) {
+      return Center(child: CircularProgressIndicator());
+    }
+
     return ListView.builder(
       itemCount: item.length,
       itemBuilder: (context, index) {

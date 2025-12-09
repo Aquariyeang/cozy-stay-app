@@ -1,5 +1,7 @@
 import 'package:cozy_stay/core/bindings/booking_detail_binding.dart';
+import 'package:cozy_stay/core/bindings/room_type_detail_binding.dart';
 import 'package:cozy_stay/features/booking_detail/presentation/page/booking_detail_page.dart';
+import 'package:cozy_stay/features/room_type_detail/presentation/page/room_type_detail_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -39,6 +41,7 @@ class BookingRoutes extends StatelessWidget {
               );
             }
         }
+
         return null;
       },
     );

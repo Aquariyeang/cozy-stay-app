@@ -7,6 +7,8 @@ class BookingHistoryController extends GetxController {
   final BookingHistoryUseCase _bookingHistoryUseCase;
   BookingHistoryController(this._bookingHistoryUseCase);
 
+  RxBool isLoading = true.obs;
+
   Rx<BookingHistoryEntity> bookingHistory = BookingHistoryEntity(
     bookings: {},
     summary: {},
@@ -15,8 +17,11 @@ class BookingHistoryController extends GetxController {
 
   Future<void> getBookingHistory() async {
     try {
+      isLoading(true);
+      await Future.delayed(Duration(seconds: 5));
       final bookingHistory = await _bookingHistoryUseCase.getBookingHistory();
       this.bookingHistory.value = bookingHistory;
+      isLoading(false);
     } catch (e, stackTrace) {
       print('Error fetching booking history: $e');
       print(stackTrace);

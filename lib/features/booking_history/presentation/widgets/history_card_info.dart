@@ -24,7 +24,12 @@ class HistoryCardInfo extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("${booking.roomTypeName}", style: context.txt.titleSmall),
+        Text(
+          "${booking.roomTypeName}",
+          style: context.txt.titleSmall,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         Row(
           children: [
             MySvgIcon(
