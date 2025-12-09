@@ -1,4 +1,6 @@
 class ApiRoute {
+  static String login = "/login";
+  static String register = "/register";
   static String getCarousel = "/carousel";
   static String getAllProvinces = "/province";
   static String getAllCategories = "/category";

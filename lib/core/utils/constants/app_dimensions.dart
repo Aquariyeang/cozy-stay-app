@@ -59,6 +59,7 @@ class IconSize {
 
 class CustomSizing {
   static double hotelCoverHeight = 170;
+  static double profile = 50;
 }
 
 class CustomSpacing {
@@ -66,5 +67,6 @@ class CustomSpacing {
   static double xsSpacing = 3;
   static double smallSpacing = 6;
   static double mediumSpacing = 10;
+  static double largeSpacing = 17;
   static const double defaultSpacing = 15;
 }

@@ -1,5 +1,6 @@
 import 'package:cozy_stay/core/bindings/home_binding.dart';
 import 'package:cozy_stay/core/bindings/list_hotel_binding.dart';
+import 'package:cozy_stay/core/bindings/payment_binding.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:cozy_stay/features/payment/presentation/page/payment_page.dart';
 import 'package:cozy_stay/features/room_type_detail/presentation/page/room_type_detail_page.dart';
@@ -69,7 +70,13 @@ class HomeRoutes extends StatelessWidget {
             {
               return GetPageRoute(
                 settings: settings,
-                page: () => PaymentPage(),
+                binding: PaymentBinding(),
+                page: () => PaymentPage(
+                  navId: MyNavIDs.home,
+                  bookingId: settings.arguments is Map
+                      ? (settings.arguments as Map)['bookingId']
+                      : 0,
+                ),
               );
             }
           case MyRoute.roomTypeDetail:

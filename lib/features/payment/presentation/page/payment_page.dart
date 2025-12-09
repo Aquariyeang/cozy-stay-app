@@ -16,16 +16,11 @@ import 'package:get/get.dart';
 
 import '../controllers/payment_controller.dart';
 
-class PaymentPage extends StatefulWidget {
-  PaymentPage({super.key});
+class PaymentPage extends StatelessWidget {
+  PaymentPage({super.key, required this.bookingId, required this.navId});
 
-  @override
-  State<PaymentPage> createState() => _PaymentPageState();
-}
-
-class _PaymentPageState extends State<PaymentPage> {
-  final args = Get.arguments;
-  late int bookingId;
+  int bookingId;
+  int navId;
 
   final int abaIndex = 0;
 
@@ -34,11 +29,6 @@ class _PaymentPageState extends State<PaymentPage> {
   final int paypalIndex = 2;
 
   final paymentController = Get.find<PaymentController>();
-
-  void initState() {
-    bookingId = args['bookingId'];
-    super.initState();
-  }
 
   PaymentMethod selectedBank(int index) {
     switch (index) {
@@ -64,6 +54,7 @@ class _PaymentPageState extends State<PaymentPage> {
   @override
   Widget build(BuildContext context) {
     return MyPrimaryLayout(
+      NavID: navId,
       showBackIcon: true,
       curveImage: MyCurveImage(
         imageType: ImageType.asset,

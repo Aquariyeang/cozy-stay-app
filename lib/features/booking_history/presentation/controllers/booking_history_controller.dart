@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/network/auth_service.dart';
 import 'package:cozy_stay/features/booking_history/domain/use_case/booking_history_use_case.dart';
 import 'package:get/get.dart';
 
@@ -30,7 +31,7 @@ class BookingHistoryController extends GetxController {
 
   @override
   void onInit() {
-    getBookingHistory();
+    if (AuthService.to.isAuth) getBookingHistory();
     super.onInit();
   }
 }

@@ -103,6 +103,7 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
                                 onPressed: () {
                                   Get.toNamed(
                                     MyRoute.payment,
+                                    id: MyNavIDs.booking,
                                     arguments: {'bookingId': bookingId},
                                   );
                                 },

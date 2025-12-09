@@ -1,4 +1,5 @@
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/utils/network/auth_service.dart';
 import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
@@ -34,40 +35,46 @@ class ActionButton extends StatelessWidget {
           color: MyColor.primary,
           buttonTitle: "Checkout Now",
           onPressed: () {
-            final bookingData = FormData.fromMap({
-              "hotel_id": hotelId,
-              "room_type_id": roomTypeId,
-              "checkin_date": Formatter.toApiDate(
-                bookingController.checkInTxtController.text,
-              ).toString(),
-              "checkout_date": Formatter.toApiDate(
-                bookingController.checkOutTxtController.text,
-              ).toString(),
-            });
-            DialogHelper.showConfirmationDialog(
-              context: context,
-              title: "Create Booking",
-              subTitle: "Please review your booking details before confirming.",
-              onConfirm: () async {
-                // Close BottomSheeet
-                Get.back();
-                DialogHelper.hideLoading();
-                //Show Confirm Dialog
-                DialogHelper.showLoadingDialog(context);
-                await Future.delayed(Duration(seconds: 4));
-                DialogHelper.hideLoading();
-                //Create Booking Controller
-                await createBookingController.createBooking(
-                  bookingData: bookingData,
-                );
-                // Go to Payment Page
-                Get.toNamed(
-                  MyRoute.payment,
-                  arguments: {"bookingId": createBookingController.bookingId},
-                );
-                Get.find<BookingHistoryController>().getBookingHistory();
-              },
-            );
+            if (AuthService.to.isAuth) {
+              final bookingData = FormData.fromMap({
+                "hotel_id": hotelId,
+                "room_type_id": roomTypeId,
+                "checkin_date": Formatter.toApiDate(
+                  bookingController.checkInTxtController.text,
+                ).toString(),
+                "checkout_date": Formatter.toApiDate(
+                  bookingController.checkOutTxtController.text,
+                ).toString(),
+              });
+              DialogHelper.showConfirmationDialog(
+                context: context,
+                title: "Create Booking",
+                subTitle:
+                    "Please review your booking details before confirming.",
+                onConfirm: () async {
+                  // Close BottomSheeet
+                  Get.back();
+                  DialogHelper.hideLoading();
+                  //Show Confirm Dialog
+                  DialogHelper.showLoadingDialog(context);
+                  await Future.delayed(Duration(seconds: 4));
+                  DialogHelper.hideLoading();
+                  //Create Booking Controller
+                  await createBookingController.createBooking(
+                    bookingData: bookingData,
+                  );
+                  // Go to Payment Page
+                  Get.toNamed(
+                    MyRoute.payment,
+                    id: MyNavIDs.home,
+                    arguments: {"bookingId": createBookingController.bookingId},
+                  );
+                  Get.find<BookingHistoryController>().getBookingHistory();
+                },
+              );
+            } else {
+              Get.toNamed(MyRoute.register);
+            }
           },
         );
       }

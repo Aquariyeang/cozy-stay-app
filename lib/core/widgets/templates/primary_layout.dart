@@ -38,7 +38,7 @@ class MyPrimaryLayout extends StatelessWidget {
             pinned: true,
             backgroundColor: MyColor.white,
             surfaceTintColor: MyColor.white,
-            expandedHeight: MyCalculator.getScreenHeight(15),
+            expandedHeight: MyCalculator.getScreenHeight(12),
             toolbarHeight: 50,
             collapsedHeight: 70,
             title: title,

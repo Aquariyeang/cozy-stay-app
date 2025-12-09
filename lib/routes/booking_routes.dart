@@ -1,4 +1,5 @@
 import 'package:cozy_stay/core/bindings/booking_detail_binding.dart';
+import 'package:cozy_stay/core/bindings/payment_binding.dart';
 import 'package:cozy_stay/core/bindings/room_type_detail_binding.dart';
 import 'package:cozy_stay/features/booking_detail/presentation/page/booking_detail_page.dart';
 import 'package:cozy_stay/features/room_type_detail/presentation/page/room_type_detail_page.dart';
@@ -11,6 +12,7 @@ import 'package:get/get_navigation/src/routes/default_route.dart';
 import '../core/bindings/booking_history_binding.dart';
 import '../core/utils/constants/navigation_id.dart';
 import '../features/booking_history/presentation/page/booking_history_page.dart';
+import '../features/payment/presentation/page/payment_page.dart';
 
 class BookingRoutes extends StatelessWidget {
   const BookingRoutes({super.key});
@@ -20,12 +22,12 @@ class BookingRoutes extends StatelessWidget {
     return Navigator(
       key: Get.nestedKey(MyNavIDs.booking),
       initialRoute: MyRoute.booking,
-      onGenerateRoute: (setting) {
-        switch (setting.name) {
+      onGenerateRoute: (settings) {
+        switch (settings.name) {
           case MyRoute.booking:
             {
               return GetPageRoute(
-                settings: setting,
+                settings: settings,
                 binding: BookingHistoryBinding(),
                 page: () => BookingHistoryPage(),
               );
@@ -33,10 +35,23 @@ class BookingRoutes extends StatelessWidget {
           case MyRoute.bookingDetail:
             {
               return GetPageRoute(
-                settings: setting,
+                settings: settings,
                 binding: BookingDetailBinding(),
                 page: () => BookingDetailPage(
-                  arguments: setting.arguments as Map<String, dynamic>,
+                  arguments: settings.arguments as Map<String, dynamic>,
+                ),
+              );
+            }
+          case MyRoute.payment:
+            {
+              return GetPageRoute(
+                settings: settings,
+                binding: PaymentBinding(),
+                page: () => PaymentPage(
+                  navId: MyNavIDs.booking,
+                  bookingId: settings.arguments is Map
+                      ? (settings.arguments as Map)['bookingId']
+                      : 0,
                 ),
               );
             }

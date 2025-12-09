@@ -12,10 +12,10 @@ class MyInputDecorationTheme {
     errorMaxLines: 3,
     prefixIconColor: Colors.grey,
     suffixIconColor: Colors.grey,
-    contentPadding: EdgeInsets.symmetric(horizontal: 1, vertical: 1),
+    contentPadding: EdgeInsets.symmetric(horizontal: 5, vertical: 1),
     labelStyle: const TextStyle().copyWith(
-      fontSize: Get.context?.txt.labelMedium?.fontSize,
-      color: Colors.black,
+      fontSize: 14,
+      color: MyColor.mazarineBlue,
     ),
     hintStyle: const TextStyle().copyWith(fontSize: 12, color: MyColor.grey1),
     errorStyle: const TextStyle().copyWith(fontStyle: FontStyle.normal),

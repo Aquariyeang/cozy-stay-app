@@ -1,5 +1,6 @@
 import 'package:cozy_stay/app.dart';
 import 'package:cozy_stay/core/utils/helpers/helper_functions.dart';
+import 'package:cozy_stay/core/utils/local_storage/local_storage.dart';
 import 'package:cozy_stay/core/utils/network/dio.dart';
 
 import 'package:flutter/cupertino.dart';
@@ -10,13 +11,15 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 import 'package:get_storage/get_storage.dart';
 
+import 'core/utils/network/auth_service.dart';
 import 'core/utils/theme/theme_controller.dart';
 import 'features/hotel_detail/data/data_source/hotel_detail_data_source.dart';
 
 void main() async {
   await dotenv.load(fileName: ".env");
-  Get.put(DioClientService());
   await GetStorage.init();
+  Get.put(AuthService());
+  Get.put(DioClientService());
   Get.put(ThemeController());
   runApp(MyApp());
 }

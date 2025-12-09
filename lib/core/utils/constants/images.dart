@@ -14,6 +14,8 @@ class MyImageAsset {
   static String emptyCat = "assets/images/common_images/empty.png";
   static String placeHolderImage =
       "https://imgs.search.brave.com/Rp_q1FGkE2mQ5yApmJ4NRgHo77BQ3eY0bLQYLGfdcrA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wbGFj/ZWhvbGRpdC5jb20v/NjAweDQwMA";
+
+  static String owl3D = "assets/images/common_images/owl3d.png";
 }
 
 class LogoAsset {
@@ -36,4 +38,12 @@ class IconAsset {
   static const String ticket = "assets/icons/ticket.svg";
   static const String cancel = "assets/icons/x.svg";
   static const String location = "assets/icons/location.svg";
+  static const String edit = "assets/icons/edit.svg";
+  static const String language = "assets/icons/langauge.svg";
+  static const String lightMode = "assets/icons/Light.svg";
+  static const String changePassword = "assets/icons/lock.svg";
+  static const String logout = "assets/icons/logout.svg";
+  static const String email = "assets/icons/email.svg";
+  static const String password = "assets/icons/password.svg";
+  static const String person = "assets/icons/person.svg";
 }
