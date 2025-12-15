@@ -1,4 +1,5 @@
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:cozy_stay/features/home/data/models/category_model.dart';
 import 'package:cozy_stay/features/home/presentation/controllers/category_controller.dart';
 import 'package:cozy_stay/features/home/presentation/widgets/room_type_item.dart';
@@ -34,7 +35,13 @@ class ListRoomTypeWidget extends StatelessWidget {
               children: [
                 MyRoomTypeItem(
                   title: data[index].name,
-                  icon: SvgPicture.network(data[index].icon.toString()),
+                  icon: SvgPicture.network(
+                    data[index].icon.toString(),
+                    color: context.adaptive(
+                      light: MyColor.mazarineBlue,
+                      dark: MyColor.blueBerrySoda,
+                    ),
+                  ),
                 ),
                 SpaceX(),
               ],

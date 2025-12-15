@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../../../core/utils/constants/colors.dart';
@@ -21,7 +22,14 @@ class MyRoomTypeItem extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       decoration: BoxDecoration(
-        border: Border.all(width: 1, color: MyColor.grey1),
+        color: context.isDark ? MyColor.dark4 : null,
+        border: Border.all(
+          width: 1,
+          color: context.adaptive(
+            light: MyColor.grey1,
+            dark: MyColor.blueBerrySoda,
+          ),
+        ),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

@@ -23,7 +23,6 @@ class RoomTypeDetailBinding extends Bindings {
           ),
         ),
       ),
-      fenix: true,
     );
   }
 }

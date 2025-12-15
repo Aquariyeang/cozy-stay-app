@@ -1,3 +1,6 @@
+import 'package:cozy_stay/core/utils/constants/images.dart';
+import 'package:cozy_stay/core/utils/helpers/helper_functions.dart';
+import 'package:cozy_stay/core/widgets/icons/svg_icon.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -35,9 +38,11 @@ class RoomCard extends StatelessWidget {
       onTap: onTap,
       child: MyRoundedContainer(
         padding: PaddingCustom.mdPadding,
-        color: MyColor.white,
-        boxShadow: MyShadow.cardShadow,
-        radius: RadiusCustom.smRadius,
+        color: Theme.of(context).cardColor,
+        radius: RadiusCustom.lgRadius,
+        boxShadow: MyHelperFunction.isDarkMode(context)
+            ? null
+            : MyShadow.cardShadow,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -62,8 +67,8 @@ class RoomCard extends StatelessWidget {
             //------------------Room Type Max Guest-----------------//
             Row(
               children: [
-                Icon(
-                  Icons.person_outline_rounded,
+                MySvgIcon(
+                  assetIcon: IconAsset.people,
                   color: MyColor.blueBerrySoda,
                 ),
                 SpaceX(),
@@ -79,7 +84,10 @@ class RoomCard extends StatelessWidget {
             //------------------Room Type Beds-----------------//
             Row(
               children: [
-                Icon(Icons.bed_rounded, color: MyColor.blueBerrySoda),
+                MySvgIcon(
+                  assetIcon: IconAsset.bed,
+                  color: MyColor.blueBerrySoda,
+                ),
                 SpaceX(),
                 Text(
                   "$beds Beds",
@@ -149,6 +157,5 @@ class RoomCard extends StatelessWidget {
         ),
       ),
     );
-    ;
   }
 }

@@ -4,10 +4,12 @@ import 'package:cozy_stay/core/widgets/icons/svg_icon.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import '../../utils/constants/colors.dart';
 import '../../utils/extensions/text_theme_ext.dart';
 import '../../utils/helpers/size_calculator.dart';
+import '../../utils/theme/theme_controller.dart';
 import '../curve_edge/curve_image.dart';
 
 class MyPrimaryLayout extends StatelessWidget {
@@ -30,13 +32,13 @@ class MyPrimaryLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyColor.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           //--------------SliverAppBar-------------//
           SliverAppBar(
             pinned: true,
-            backgroundColor: MyColor.white,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             surfaceTintColor: MyColor.white,
             expandedHeight: MyCalculator.getScreenHeight(12),
             toolbarHeight: 50,

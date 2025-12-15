@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:cozy_stay/features/booking/presentation/controllers/booking_controller.dart';
 import 'package:cozy_stay/features/booking/presentation/page/booking_page.dart';
 import 'package:cozy_stay/features/room_type_detail/domain/entities/room_type_detail_data_entity.dart';
@@ -21,7 +22,7 @@ class RoomTypeBookingButton extends StatelessWidget {
     return Container(
       padding: PaddingCustom.lgButtonPadding,
       decoration: BoxDecoration(
-        color: MyColor.white,
+        color: context.card,
         boxShadow: [MyShadow.shadow2],
       ),
       child: Row(

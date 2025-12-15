@@ -13,7 +13,7 @@ class MyRoundedContainer extends StatelessWidget {
     this.border,
     BoxShadow? boxShadow,
     this.margin,
-  }) : boxShadow = boxShadow ?? MyShadow.shadow1;
+  }) : boxShadow = boxShadow ?? MyShadow.shadow0;
   double? width, height;
   Color? color;
   double radius;

@@ -1,6 +1,9 @@
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../utils/constants/colors.dart';
 
 class MySvgIcon extends StatelessWidget {
   MySvgIcon({

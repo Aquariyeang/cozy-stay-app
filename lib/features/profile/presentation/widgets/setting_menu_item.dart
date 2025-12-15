@@ -1,3 +1,5 @@
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
+import 'package:cozy_stay/core/utils/helpers/helper_functions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -39,8 +41,16 @@ class SettingMenuItem extends StatelessWidget {
                   MyRoundedContainer(
                     radius: RadiusCustom.mdRadius,
                     padding: PaddingCustom.lgPadding,
-                    color: MyColor.primary,
-                    child: MySvgIcon(assetIcon: assetIcon),
+                    color: MyHelperFunction.isDarkMode(context)
+                        ? Theme.of(context).primaryColorDark
+                        : Theme.of(context).primaryColorLight,
+                    child: MySvgIcon(
+                      assetIcon: assetIcon,
+                      color: context.adaptive(
+                        light: MyColor.white,
+                        dark: MyColor.blueBerrySoda,
+                      ),
+                    ),
                   ),
                   Text(
                     title,
@@ -53,7 +63,10 @@ class SettingMenuItem extends StatelessWidget {
               if (action != null) action!,
             ],
           ),
-          Divider(indent: 30, color: MyColor.cloud),
+          Divider(
+            indent: 30,
+            color: context.adaptive(light: MyColor.cloud, dark: MyColor.dark4),
+          ),
         ],
       ),
     );

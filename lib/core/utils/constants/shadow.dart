@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'colors.dart';
 
 class MyShadow {
+  static BoxShadow shadow0 = BoxShadow(color: Colors.transparent);
   static BoxShadow shadow1 = BoxShadow(
     color: MyColor.primary.withOpacity(0.09),
     offset: Offset(0, 4),

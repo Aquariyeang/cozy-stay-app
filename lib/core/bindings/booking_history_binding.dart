@@ -16,7 +16,6 @@ class BookingHistoryBinding extends Bindings {
           ),
         ),
       ),
-      fenix: true,
     );
   }
 }

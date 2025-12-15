@@ -17,10 +17,14 @@ class ToolBarContentWidget extends StatelessWidget implements PreferredSize {
     required this.controller,
     this.navId,
     required this.title,
+    this.showBackIcon = true,
+    this.action,
   });
   final ToolBarContentController controller;
   final String title;
   int? navId;
+  bool showBackIcon = true;
+  Widget? action;
   @override
   Widget build(BuildContext context) {
     return Obx(() {
@@ -29,28 +33,38 @@ class ToolBarContentWidget extends StatelessWidget implements PreferredSize {
         duration: Duration(milliseconds: 10),
         color: iShow ? Colors.white : Colors.transparent,
         child: Container(
-          padding: EdgeInsets.only(top: 30),
+          padding: EdgeInsets.only(top: 30, right: 20),
           height: 90.scale(context),
           decoration: BoxDecoration(
-            color: iShow ? Colors.white : Colors.transparent,
+            color: iShow
+                ? Theme.of(context).scaffoldBackgroundColor
+                : Colors.transparent,
             boxShadow: iShow ? [MyShadow.shadow2] : null,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              IconButton(
-                onPressed: () {
-                  Get.back(id: navId);
-                },
-                icon: MySvgIcon(
-                  assetIcon: MyImageAsset.backIcon,
-                  size: IconSize.semiBig,
-                ),
+              Row(
+                children: [
+                  showBackIcon
+                      ? IconButton(
+                          onPressed: () {
+                            Get.back(id: navId);
+                          },
+                          icon: MySvgIcon(
+                            assetIcon: MyImageAsset.backIcon,
+                            size: IconSize.semiBig,
+                          ),
+                        )
+                      : SizedBox.shrink(),
+                  SpaceX(width: 20.scale(context)),
+                  iShow
+                      ? Text(title, style: context.txt.titleMedium)
+                      : SizedBox.shrink(),
+                ],
               ),
-              SpaceX(width: 20.scale(context)),
-              iShow
-                  ? Text(title, style: context.txt.titleMedium)
-                  : SizedBox.shrink(),
+              action ?? SizedBox(),
             ],
           ),
         ),

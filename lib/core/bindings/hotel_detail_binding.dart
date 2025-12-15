@@ -11,16 +11,16 @@ class HotelDetailBinding extends Bindings {
   HotelDetailBinding({required this.hotelId});
   @override
   void dependencies() {
-    final useCase = Get.put(
-      HotelDetailUseCase(
-        RoomTypeRepositoriesImpl(
-          HotelDetailDataSource(Get.find<DioClientService>()),
-        ),
-      ),
-    );
+    print("Hotel detail binding : ${hotelId}");
     Get.lazyPut(
-      () => RoomTypeController(useCase: useCase, hotelId: hotelId),
-      fenix: true,
+      () => RoomTypeController(
+        useCase: HotelDetailUseCase(
+          RoomTypeRepositoriesImpl(
+            HotelDetailDataSource(Get.find<DioClientService>()),
+          ),
+        ),
+        hotelId: hotelId,
+      ),
     );
   }
 }

@@ -17,6 +17,7 @@ class BookingHistoryController extends GetxController {
   ).obs;
 
   Future<void> getBookingHistory() async {
+    print("Calling Booking History");
     try {
       isLoading(true);
       await Future.delayed(Duration(seconds: 5));
@@ -30,8 +31,9 @@ class BookingHistoryController extends GetxController {
   }
 
   @override
-  void onInit() {
+  void onReady() {
+    print("Calling On Ready In Booking History");
     if (AuthService.to.isAuth) getBookingHistory();
-    super.onInit();
+    super.onReady();
   }
 }

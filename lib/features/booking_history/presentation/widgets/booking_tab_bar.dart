@@ -1,5 +1,6 @@
 import 'package:animated_segmented_tab_control/animated_segmented_tab_control.dart';
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
+import 'package:cozy_stay/core/utils/network/auth_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -7,6 +8,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/constants/images.dart';
+import '../../../../core/utils/extensions/color_theme_ext.dart';
 import '../../../../core/utils/extensions/size_ext.dart';
 import '../../../../core/utils/extensions/text_theme_ext.dart';
 import '../../../../core/utils/helpers/size_calculator.dart';
@@ -36,7 +38,7 @@ class MyBookingTabBar extends StatelessWidget implements PreferredSizeWidget {
               tabPadding: EdgeInsets.all(5),
               height: 50.scale(context),
               barDecoration: BoxDecoration(
-                color: MyColor.white,
+                color: context.card,
                 borderRadius: BorderRadius.circular(12),
               ),
 
@@ -45,15 +47,30 @@ class MyBookingTabBar extends StatelessWidget implements PreferredSizeWidget {
               indicatorPadding: PaddingCustom.xsPadding,
               tabs: [
                 SegmentTab(
-                  label: "Completed ${summary["completed"] ?? ''}",
+                  textColor: context.adaptive(
+                    light: MyColor.mazarineBlue,
+                    dark: MyColor.lynxWhite,
+                  ),
+                  label:
+                      "Completed ${AuthService.to.isAuth ? summary["completed"] ?? "" : ''}",
                   color: MyColor.green,
                 ),
                 SegmentTab(
-                  label: "Pending ${summary["pending"] ?? ''}",
+                  textColor: context.adaptive(
+                    light: MyColor.mazarineBlue,
+                    dark: MyColor.lynxWhite,
+                  ),
+                  label:
+                      "Pending ${AuthService.to.isAuth ? summary["pending"] ?? "" : ''}",
                   color: MyColor.orange,
                 ),
                 SegmentTab(
-                  label: "Canceled ${summary["canceled"] ?? ''}",
+                  textColor: context.adaptive(
+                    light: MyColor.mazarineBlue,
+                    dark: MyColor.lynxWhite,
+                  ),
+                  label:
+                      "Canceled ${AuthService.to.isAuth ? summary["canceled"] ?? "" : ''}",
                   color: MyColor.red,
                 ),
               ],

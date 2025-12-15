@@ -1,3 +1,5 @@
+import 'package:cozy_stay/core/utils/localize/app_translation.dart';
+import 'package:cozy_stay/core/utils/localize/language.dart';
 import 'package:cozy_stay/features/main/main_binding.dart';
 import 'package:cozy_stay/routes/app_page.dart';
 import 'package:cozy_stay/routes/routes.dart';
@@ -20,6 +22,9 @@ class MyApp extends StatelessWidget {
         print("Width: ${ScreenUtil().screenWidth}");
         print("Height: ${ScreenUtil().screenHeight}");
         return GetMaterialApp(
+          translations: AppTranslation(),
+          locale: Language.getLocale(),
+          fallbackLocale: const Locale('en', 'US'),
           getPages: AppPage.pages,
           initialBinding: MainBinding(),
           initialRoute: MyRoute.main,

@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
@@ -19,8 +20,11 @@ class ShimmerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: MyColor.grey2,
-      highlightColor: MyColor.cloud,
+      baseColor: context.adaptive(light: MyColor.cloud, dark: MyColor.dark4),
+      highlightColor: context.adaptive(
+        light: MyColor.cloud,
+        dark: MyColor.dark4,
+      ),
       child: Container(
         width: width,
         height: height,
@@ -29,7 +33,7 @@ class ShimmerWidget extends StatelessWidget {
               ? BorderRadius.circular(radius != null ? radius! : 0)
               : null,
           shape: shape,
-          color: MyColor.grey1,
+          color: context.adaptive(light: MyColor.cloud, dark: MyColor.dark4),
         ),
       ),
     );

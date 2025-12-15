@@ -26,7 +26,6 @@ class HotelDetailPage extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: roomTypeController.onRefresh,
       child: Scaffold(
-        extendBody: true,
         extendBodyBehindAppBar: true,
         appBar: ToolBarContentWidget(
           controller: roomTypeController.toolBar,

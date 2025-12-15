@@ -10,7 +10,7 @@ import 'custom_theme/text_theme.dart';
 
 class MyTheme {
   static ThemeData lightTheme(BuildContext context) => ThemeData(
-    fontFamily: 'Outfit',
+    fontFamily: 'KantumruyPro',
     brightness: Brightness.light,
     drawerTheme: MyDrawerTheme.lightDrawerTheme,
     scaffoldBackgroundColor: MyColor.white,
@@ -19,16 +19,20 @@ class MyTheme {
     inputDecorationTheme: MyInputDecorationTheme.lightInputDecorationTheme,
     elevatedButtonTheme: MyElevatedButtonTheme.lightTheme(context),
     outlinedButtonTheme: MyOutlineButtonTheme.lightOutline,
+    primaryColorLight: MyColor.primary,
+    cardColor: MyColor.white,
   );
   static ThemeData darkTheme(BuildContext context) => ThemeData(
-    fontFamily: 'Outfit',
+    fontFamily: 'KantumruyPro',
     brightness: Brightness.dark,
     drawerTheme: MyDrawerTheme.darkDrawerTheme,
-    scaffoldBackgroundColor: MyColor.dark2,
+    scaffoldBackgroundColor: MyColor.dark3,
     appBarTheme: MyAppBarTheme.darkAppBarTheme,
     textTheme: MyTextTheme.darkTextTheme(context),
     inputDecorationTheme: MyInputDecorationTheme.darkInputDecorationTheme,
     elevatedButtonTheme: MyElevatedButtonTheme.lightTheme(context),
     outlinedButtonTheme: MyOutlineButtonTheme.darkOutline,
+    primaryColorDark: MyColor.dark4,
+    cardColor: MyColor.dark4,
   );
 }

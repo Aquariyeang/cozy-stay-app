@@ -1,4 +1,3 @@
-import 'package:cozy_stay/features/auth/presentation/controllers/register_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

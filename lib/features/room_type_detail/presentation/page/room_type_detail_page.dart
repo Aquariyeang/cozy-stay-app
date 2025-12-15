@@ -1,4 +1,5 @@
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,6 +9,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:lottie/lottie.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
+import '../../../../core/utils/controllers/bottom_nav_bar_controller.dart';
 import '../../../../core/widgets/appbars/tool_bar_content_widget.dart';
 import '../../../../core/widgets/shimmer/shimmer_widget.dart';
 import '../../../../core/widgets/spacing/spacing.dart';
@@ -26,7 +28,6 @@ class RoomTypeDetailPage extends StatelessWidget {
   RoomTypeDetailPage({super.key, required this.name});
   String name;
   final controller = Get.find<RoomTypeDetailController>();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,7 +37,7 @@ class RoomTypeDetailPage extends StatelessWidget {
         title: name,
         navId: MyNavIDs.home,
       ),
-      backgroundColor: MyColor.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Center(
         child: SingleChildScrollView(
           controller: controller.scrollController,

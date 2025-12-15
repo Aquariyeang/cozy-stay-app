@@ -24,6 +24,7 @@ class RoomTypeController extends GetxController {
   //-------------------------------------------//
   @override
   void onInit() {
+    print("In hotel id in contrroller : ${hotelId}");
     toolBar = ToolBarContentController();
     scrollingController = ScrollController();
     addScrollListener();

@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/widgets/appbars/tool_bar_content_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
@@ -9,6 +10,7 @@ class ProvinceController extends GetxController {
   ProvinceController({required this.useCase});
 
   late ScrollController scrollController;
+  late ToolBarContentController toolBarContentController;
 
   int page = 1;
   RxBool isLoading = false.obs;
@@ -71,8 +73,12 @@ class ProvinceController extends GetxController {
   // ------------------------- Scroll listener ------------------------------- //
   void addScrollListener() {
     scrollController.addListener(() {
+      if (scrollController.position.pixels > 50) {
+        toolBarContentController.isShowToolBarContent(true);
+      } else {
+        toolBarContentController.isShowToolBarContent(false);
+      }
       if (!hasMoreData.value || isLoadingMore.value) return;
-      print("Pass the scroll condition");
       if (scrollController.position.pixels ==
           scrollController.position.maxScrollExtent) {
         fetchMoreProvince();
@@ -83,6 +89,7 @@ class ProvinceController extends GetxController {
   @override
   void onInit() {
     scrollController = ScrollController();
+    toolBarContentController = ToolBarContentController();
     addScrollListener();
     fetchAllProvince();
     super.onInit();

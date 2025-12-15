@@ -14,7 +14,7 @@ class RoomTypeRepositoriesImpl implements RoomTypeRepository {
     int limit = DioClientService.limit,
   }) async {
     return await _hotelDetailDataSource.getRoomTypesByHotelId(
-      id,
+      id: id,
       page: page,
       limit: limit,
     );

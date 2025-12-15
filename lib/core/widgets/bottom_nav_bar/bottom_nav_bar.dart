@@ -1,4 +1,6 @@
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
+import 'package:cozy_stay/core/utils/network/auth_service.dart';
 import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,6 +20,7 @@ class MyMainBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      print("Build");
       final count = bookingHistoryController.bookingHistory.value.count;
       return NavigationView(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -30,6 +33,10 @@ class MyMainBottomNavBar extends StatelessWidget {
             childBefore: MySvgIcon(
               assetIcon: MyImageAsset.home,
               size: IconSize.normal,
+              color: context.adaptive(
+                light: MyColor.blueBerrySoda,
+                dark: MyColor.blueBerrySoda,
+              ),
             ),
             childAfter: MySvgIcon(
               assetIcon: MyImageAsset.homeBold,
@@ -38,11 +45,12 @@ class MyMainBottomNavBar extends StatelessWidget {
             title: 'Home',
           ),
           ItemNavigationView(
-            badgeCount: count,
+            badgeCount: AuthService.to.isLoggedIn.value ? count : null,
             title: 'Booking',
             childBefore: MySvgIcon(
               assetIcon: MyImageAsset.booking,
               size: IconSize.normal,
+              color: MyColor.blueBerrySoda,
             ),
             childAfter: MySvgIcon(
               assetIcon: MyImageAsset.bookingBold,
@@ -54,6 +62,7 @@ class MyMainBottomNavBar extends StatelessWidget {
             childBefore: MySvgIcon(
               assetIcon: MyImageAsset.save,
               size: IconSize.normal,
+              color: MyColor.blueBerrySoda,
             ),
             childAfter: MySvgIcon(
               assetIcon: MyImageAsset.saveBold,
@@ -65,6 +74,7 @@ class MyMainBottomNavBar extends StatelessWidget {
             childBefore: MySvgIcon(
               assetIcon: MyImageAsset.profile,
               size: IconSize.normal,
+              color: MyColor.blueBerrySoda,
             ),
             childAfter: MySvgIcon(
               assetIcon: MyImageAsset.profileBold,

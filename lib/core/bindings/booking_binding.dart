@@ -13,6 +13,6 @@ class BookingBinding extends Bindings {
     final useCase = BookingUseCase(
       BookingRepositoryImpl(BookingDataSource(Get.find<DioClientService>())),
     );
-    Get.lazyPut(() => BookingController(useCase), fenix: true);
+    Get.lazyPut(() => BookingController(useCase));
   }
 }

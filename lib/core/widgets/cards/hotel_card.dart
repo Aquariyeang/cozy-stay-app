@@ -22,27 +22,34 @@ class HotelCard extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: CommonSize.md),
         child: Row(
+          spacing: CustomSpacing.mediumSpacing,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            RoundedImage(
-              width: 100,
-              height: 100,
-              fit: BoxFit.cover,
-              padding: 0,
-              imageType: ImageType.network,
-              image: imageList.first.imageUrl,
+            Expanded(
+              child: AspectRatio(
+                aspectRatio: 4 / 5,
+                child: RoundedImage(
+                  borderRadius: RadiusCustom.smRadius,
+                  fit: BoxFit.cover,
+                  padding: 0,
+                  imageType: ImageType.network,
+                  image: imageList.first.imageUrl,
+                ),
+              ),
             ),
-            SpaceX(),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(data.name.toString(), style: context.txt.titleSmall),
-                SpaceY(),
-                Text(data.address.toString()),
-                SpaceY(),
-                Icon(Icons.star, color: MyColor.orange),
-              ],
+            Expanded(
+              flex: 2,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(data.name.toString(), style: context.txt.titleSmall),
+                  SpaceY(),
+                  Text(data.address.toString()),
+                  SpaceY(),
+                  Icon(Icons.star, color: MyColor.orange),
+                ],
+              ),
             ),
           ],
         ),

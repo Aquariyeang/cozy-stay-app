@@ -1,4 +1,5 @@
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/utils/controllers/bottom_nav_bar_controller.dart';
 import 'package:cozy_stay/core/utils/network/auth_service.dart';
 import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
 import 'package:dio/dio.dart';
@@ -25,7 +26,6 @@ class ActionButton extends StatelessWidget {
   final roomTypeId;
   final hotelId;
   ActionButton({required this.roomTypeId, required this.hotelId});
-
   @override
   Widget build(BuildContext context) {
     return Obx(() {
@@ -53,27 +53,12 @@ class ActionButton extends StatelessWidget {
                     "Please review your booking details before confirming.",
                 onConfirm: () async {
                   // Close BottomSheeet
-                  Get.back();
-                  DialogHelper.hideLoading();
-                  //Show Confirm Dialog
-                  DialogHelper.showLoadingDialog(context);
-                  await Future.delayed(Duration(seconds: 4));
-                  DialogHelper.hideLoading();
-                  //Create Booking Controller
-                  await createBookingController.createBooking(
-                    bookingData: bookingData,
-                  );
-                  // Go to Payment Page
-                  Get.toNamed(
-                    MyRoute.payment,
-                    id: MyNavIDs.home,
-                    arguments: {"bookingId": createBookingController.bookingId},
-                  );
-                  Get.find<BookingHistoryController>().getBookingHistory();
+                  await onBooking(context, bookingData);
                 },
               );
             } else {
-              Get.toNamed(MyRoute.register);
+              Get.toNamed(MyRoute.login, id: MyNavIDs.home);
+              Get.back();
             }
           },
         );
@@ -84,21 +69,44 @@ class ActionButton extends StatelessWidget {
           ? Lottie.asset(LottieAsset.loading, height: 70, width: 70)
           : FullRoundOutlineButton(
               onPressed: () {
-                final bookingData = FormData.fromMap({
-                  "hotel_id": hotelId,
-                  "room_type_id": roomTypeId,
-                  "checkin_date": Formatter.toApiDate(
-                    bookingController.checkInTxtController.text,
-                  ).toString(),
-                  "checkout_date": Formatter.toApiDate(
-                    bookingController.checkOutTxtController.text,
-                  ).toString(),
-                });
-                bookingController.checkAvailability(bookingData);
+                onCheckAvailability();
               },
               color: MyColor.primary,
               buttonTitle: "Check Availability",
             );
     });
+  }
+
+  void onCheckAvailability() {
+    final bookingData = FormData.fromMap({
+      "hotel_id": hotelId,
+      "room_type_id": roomTypeId,
+      "checkin_date": Formatter.toApiDate(
+        bookingController.checkInTxtController.text,
+      ).toString(),
+      "checkout_date": Formatter.toApiDate(
+        bookingController.checkOutTxtController.text,
+      ).toString(),
+    });
+    bookingController.checkAvailability(bookingData);
+  }
+
+  Future<void> onBooking(BuildContext context, FormData bookingData) async {
+    // Close BottomSheeet
+    Get.back();
+    DialogHelper.hideLoading();
+    //Show Confirm Dialog
+    DialogHelper.showLoadingDialog(context);
+    await Future.delayed(Duration(seconds: 4));
+    DialogHelper.hideLoading();
+    //Create Booking Controller
+    await createBookingController.createBooking(bookingData: bookingData);
+    // Go to Payment Page
+    Get.toNamed(
+      MyRoute.payment,
+      id: MyNavIDs.home,
+      arguments: {"bookingId": createBookingController.bookingId},
+    );
+    Get.find<BookingHistoryController>().getBookingHistory();
   }
 }

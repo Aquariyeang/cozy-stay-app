@@ -73,12 +73,20 @@ class DialogHelper {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: MyColor.lynxWhite,
-        shape: const CircleBorder(),
         contentPadding: EdgeInsets.zero,
-        content: Lottie.asset(
-          LottieAsset.progressLoading,
-          width: 60,
-          height: 60,
+        content: SizedBox(
+          width: 130,
+          height: 130,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              color: Colors.white,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: LottieBuilder.asset(LottieAsset.laoder),
+              ),
+            ),
+          ),
         ),
       ),
     );

@@ -5,7 +5,7 @@ class UserModel extends UserEntity {
     required super.id,
     required super.name,
     required super.email,
-    super.profileImage,
+    required super.profileImage,
     super.phoneNumber,
   });
 

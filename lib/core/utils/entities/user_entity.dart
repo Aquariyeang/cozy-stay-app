@@ -4,14 +4,14 @@ class UserEntity {
   final int id;
   final String name;
   final String email;
-  final String? profileImage;
+  final String profileImage;
   final String? phoneNumber;
 
   UserEntity({
     required this.id,
     required this.name,
     required this.email,
-    this.profileImage,
+    required this.profileImage,
     this.phoneNumber,
   });
 }

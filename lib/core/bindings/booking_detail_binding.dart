@@ -16,7 +16,6 @@ class BookingDetailBinding extends Bindings {
           ),
         ),
       ),
-      fenix: true,
     );
   }
 }

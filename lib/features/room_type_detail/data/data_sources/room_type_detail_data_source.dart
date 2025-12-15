@@ -16,8 +16,6 @@ class RoomTypeDetailDataSource {
       final response = await _dioClientService.dio.get(
         ApiRoute.getRoomTypeDetail(id),
       );
-      final test = RoomTypeDetailDataModel.fromJson(response.data['data']);
-      print("Length image : ${test.images.general.length}");
       return RoomTypeDetailDataModel.fromJson(response.data['data']);
     } catch (e) {
       showErrorDialog(Get.context!, e.toString());

@@ -16,6 +16,7 @@ import 'package:lottie/lottie.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/constants/shadow.dart';
+import '../../../../core/utils/extensions/color_theme_ext.dart';
 import '../../../../core/utils/extensions/text_theme_ext.dart';
 import '../../../../core/utils/helpers/formatter.dart';
 import '../../../../core/utils/helpers/helper_functions.dart';
@@ -43,9 +44,12 @@ class PriceSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return MyRoundedContainer(
       padding: PaddingCustom.mdPadding,
-      color: MyColor.white,
+      color: Theme.of(context).scaffoldBackgroundColor,
       boxShadow: MyShadow.shadow1,
-      border: BoxBorder.all(width: 1, color: MyColor.cloud),
+      border: BoxBorder.all(
+        width: 1,
+        color: context.adaptive(light: MyColor.cloud, dark: MyColor.dark4),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

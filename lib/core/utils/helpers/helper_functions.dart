@@ -2,6 +2,9 @@ import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../routes/routes.dart';
+import '../constants/navigation_id.dart';
+
 class MyHelperFunction {
   static bool isDarkMode(BuildContext context) {
     return Theme.of(context).brightness == Brightness.dark ? true : false;
@@ -42,6 +45,19 @@ class MyHelperFunction {
         return MyColor.red;
       default:
         return Colors.blue;
+    }
+  }
+
+  static String routeForNavId(int? id) {
+    switch (id) {
+      case MyNavIDs.home:
+        return MyRoute.home;
+      case MyNavIDs.booking:
+        return MyRoute.booking;
+      case MyNavIDs.profile:
+        return MyRoute.profile;
+      default:
+        return MyRoute.home;
     }
   }
 }

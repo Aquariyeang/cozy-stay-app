@@ -5,6 +5,7 @@ class AuthUserModel extends AuthUserEntity {
     required super.username,
     required super.email,
     required super.password,
+    required super.image,
   });
 
   factory AuthUserModel.fromJson(Map<String, dynamic> json) {
@@ -12,10 +13,16 @@ class AuthUserModel extends AuthUserEntity {
       username: json['name'],
       email: json['email'],
       password: "",
+      image: json['profile_image'] != null ? json['profile_image'] : "",
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {'name': username, 'email': email, 'password': password};
+    return {
+      'name': username,
+      'email': email,
+      'password': password,
+      'profile_image': image,
+    };
   }
 }

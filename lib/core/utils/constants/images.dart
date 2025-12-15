@@ -14,6 +14,8 @@ class MyImageAsset {
   static String emptyCat = "assets/images/common_images/empty.png";
   static String placeHolderImage =
       "https://imgs.search.brave.com/Rp_q1FGkE2mQ5yApmJ4NRgHo77BQ3eY0bLQYLGfdcrA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wbGFj/ZWhvbGRpdC5jb20v/NjAweDQwMA";
+  static String profilePlaceHolder =
+      "assets/images/common_images/profile_placeholder.jpg";
 
   static String owl3D = "assets/images/common_images/owl3d.png";
 }
@@ -22,6 +24,8 @@ class LogoAsset {
   static String abaLogo = "assets/images/logo/aba.webp";
   static String paypalLogo = "assets/images/logo/paypal.webp";
   static String acledaLogo = "assets/images/logo/aceleda.webp";
+  static String facebook = "assets/images/logo/facebook.png";
+  static String google = "assets/images/logo/google.png";
 }
 
 class TemporaryIcon {
@@ -46,4 +50,7 @@ class IconAsset {
   static const String email = "assets/icons/email.svg";
   static const String password = "assets/icons/password.svg";
   static const String person = "assets/icons/person.svg";
+  static const String khmer = "assets/icons/khmer.svg";
+  static const String english = "assets/icons/uk.svg";
+  static const String darkMode = "assets/icons/dark_mode.svg";
 }

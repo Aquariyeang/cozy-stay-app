@@ -1,0 +1,16 @@
+{
+  "hello": "Hello",
+  "login": "Login",
+  "welcome": "Welcome",
+  "room_type": "Room Type",
+  "provinces": "Provinces",
+  "explore_in_cambodia": "Explore in Cambodia",
+  "profile": "Profile",
+  "edit_profile": "Edit Profile",
+  "change_language": "Change Language",
+  "light_mode": "Light Mode",
+  "dark_mode": "Dark Mode",
+  "change_password": "Change Password",
+  "khmer": "Khmer",
+  "english": "English"
+}

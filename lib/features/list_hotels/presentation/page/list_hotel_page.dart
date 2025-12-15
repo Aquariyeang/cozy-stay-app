@@ -1,5 +1,8 @@
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
+import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:cozy_stay/core/widgets/curve_edge/curve_image.dart';
+import 'package:cozy_stay/core/widgets/dash/horizontal_dash_line.dart';
 import 'package:cozy_stay/core/widgets/templates/primary_layout.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -41,10 +44,20 @@ class _ListHotelPage extends State<ListHotelPage> {
         fit: BoxFit.cover,
       ),
       child: Column(
+        spacing: CustomSpacing.largeSpacing,
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ProvinceTitleTag(name: name),
+          Row(
+            spacing: CustomSpacing.smallSpacing,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ProvinceTitleTag(name: name),
+              Expanded(
+                child: HorizontalDash(color: MyColor.primary, height: 1),
+              ),
+            ],
+          ),
 
           ListHotelWidget(controller: controller),
         ],

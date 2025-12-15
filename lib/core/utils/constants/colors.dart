@@ -2,7 +2,7 @@ import 'dart:ui';
 
 class MyColor {
   MyColor._();
-  static Color primary = Color(0xff958270);
+  static const Color primary = Color(0xff958270);
   static Color shadowBrown = Color(0xff7B6855);
   static Color paleSilver = Color(0xffCCC1B5);
   static Color green = Color(0xff27AE60);
@@ -12,7 +12,7 @@ class MyColor {
   static Color picoVoid = Color(0xff192A56);
   static Color cloud = Color(0xffecf0f1);
   static Color blueBerrySoda = Color(0xff7F8FA6);
-  static Color lynxWhite = Color(0xffF5F6FA);
+  static const Color lynxWhite = Color(0xffF5F6FA);
   static const Color grey1 = Color(0xffD4D4D4);
   static Color grey2 = Color(0xffDCDCDC);
   static Color dark4 = Color(0xff1F1F22);

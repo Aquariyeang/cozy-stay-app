@@ -30,7 +30,7 @@ class MyTextTheme {
       color: MyColor.mazarineBlue,
     ),
     titleMedium: TextStyle(
-      fontSize: 18.scaleFont(context),
+      fontSize: 17.scaleFont(context),
       fontWeight: FontWeight.w600,
       color: MyColor.mazarineBlue,
     ),
@@ -76,72 +76,71 @@ class MyTextTheme {
   );
 
   static TextTheme darkTextTheme(BuildContext context) => TextTheme(
-    // Headline
     headlineLarge: TextStyle(
       fontSize: 24.scaleFont(context),
-      fontWeight: FontWeight.bold,
-      color: Colors.white,
+      fontWeight: FontWeight.w700,
+      color: MyColor.lynxWhite,
     ),
     headlineMedium: TextStyle(
       fontSize: 22.scaleFont(context),
       fontWeight: FontWeight.w600,
-      color: Colors.white,
+      color: MyColor.lynxWhite,
     ),
     headlineSmall: TextStyle(
       fontSize: 20.scaleFont(context),
-      fontWeight: FontWeight.w600,
-      color: Colors.white,
+      fontWeight: FontWeight.w500,
+      color: MyColor.lynxWhite,
     ),
 
     // Title
     titleLarge: TextStyle(
-      fontSize: 20.scaleFont(context),
+      fontSize: 19.scaleFont(context),
       fontWeight: FontWeight.w600,
-      color: Colors.white,
+      color: MyColor.cloud,
     ),
     titleMedium: TextStyle(
-      fontSize: 18.scaleFont(context),
-      fontWeight: FontWeight.w500,
-      color: Colors.white,
+      fontSize: 17.scaleFont(context),
+      fontWeight: FontWeight.w600,
+      color: MyColor.grey2,
     ),
     titleSmall: TextStyle(
       fontSize: 16.scaleFont(context),
-      fontWeight: FontWeight.w400,
-      color: Colors.white,
+      fontWeight: FontWeight.w600,
+      color: MyColor.cloud,
     ),
 
     // Body
     bodyLarge: TextStyle(
       fontSize: 16.scaleFont(context),
       fontWeight: FontWeight.w500,
-      color: Colors.white,
+      color: MyColor.lynxWhite,
     ),
     bodyMedium: TextStyle(
       fontSize: 14.scaleFont(context),
-      fontWeight: FontWeight.normal,
-      color: Colors.white,
+      fontWeight: FontWeight.w500,
+      color: MyColor.lynxWhite,
     ),
     bodySmall: TextStyle(
       fontSize: 12.scaleFont(context),
       fontWeight: FontWeight.w500,
-      color: Colors.white.withOpacity(0.5),
+      color: MyColor.black.withOpacity(0.5),
     ),
 
     // Label
     labelLarge: TextStyle(
       fontSize: 14.scaleFont(context),
       fontWeight: FontWeight.normal,
-      color: Colors.white,
+      color: MyColor.lynxWhite,
     ),
     labelMedium: TextStyle(
       fontSize: 12.scaleFont(context),
       fontWeight: FontWeight.normal,
-      color: Colors.white.withOpacity(0.5),
+      color: MyColor.lynxWhite.withOpacity(0.5),
     ),
     labelSmall: TextStyle(
       fontSize: 10.scaleFont(context),
       fontWeight: FontWeight.normal,
-      color: MyColor.white,
+      color: MyColor.lynxWhite,
     ),
   );
 }

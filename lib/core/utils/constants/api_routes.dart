@@ -1,6 +1,10 @@
 class ApiRoute {
   static String login = "/login";
+  static String sendOtpLogin = "/auth/send-otp-login";
+  static String verifyOtp = "/auth/verify-otp";
   static String register = "/register";
+  static String logout = "/logout";
+  static String getUserDetail = "/user";
   static String getCarousel = "/carousel";
   static String getAllProvinces = "/province";
   static String getAllCategories = "/category";

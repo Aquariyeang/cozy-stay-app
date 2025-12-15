@@ -11,6 +11,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/constants/date_picker_config.dart';
+import '../../../../core/utils/extensions/color_theme_ext.dart';
 import '../../../../core/utils/extensions/text_theme_ext.dart';
 import '../../../../core/utils/helpers/formatter.dart';
 import '../../../../core/widgets/spacing/spacing.dart';
@@ -33,9 +34,12 @@ class CheckInCheckOutPicker extends StatelessWidget {
       return Container(
         padding: PaddingCustom.mdPadding,
         decoration: BoxDecoration(
-          color: MyColor.white,
+          color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(RadiusCustom.smRadius),
-          border: BoxBorder.all(width: 1, color: MyColor.cloud),
+          border: BoxBorder.all(
+            width: 1,
+            color: context.adaptive(light: MyColor.cloud, dark: MyColor.dark4),
+          ),
         ),
         child: Column(
           children: [

@@ -1,3 +1,5 @@
+import 'package:cozy_stay/core/utils/constants/colors.dart';
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,22 +23,28 @@ class AmenityWidget extends StatelessWidget {
         Text("Amenities", style: context.txt.titleMedium),
         SpaceY(),
         Wrap(
-          spacing: 20,
+          spacing: CustomSpacing.largeSpacing,
           alignment: WrapAlignment.start,
           children: List.generate(amenityList.length, (index) {
             final item = amenityList[index];
             return Column(
               children: [
                 Container(
-                  width: 60,
-                  height: 60,
-                  padding: PaddingCustom.mdPadding,
+                  width: 40,
+                  height: 40,
+                  padding: PaddingCustom.xsPadding,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.card,
                     shape: BoxShape.circle,
-                    boxShadow: [MyShadow.shadow2],
+                    boxShadow: [?context.isDark ? null : MyShadow.shadow2],
                   ),
-                  child: SvgPicture.network(item.icon),
+                  child: SvgPicture.network(
+                    item.icon,
+                    color: context.adaptive(
+                      light: MyColor.mazarineBlue,
+                      dark: MyColor.blueBerrySoda,
+                    ),
+                  ),
                 ),
                 SpaceY(height: CommonSize.sm),
                 Text(item.name, style: context.txt.bodyMedium),
