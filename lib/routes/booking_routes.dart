@@ -9,8 +9,11 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_navigation/src/routes/default_route.dart';
 
+import '../core/bindings/bakong_binding.dart';
 import '../core/bindings/booking_history_binding.dart';
 import '../core/utils/constants/navigation_id.dart';
+import '../core/widgets/wrappers/main_page_wrapper.dart';
+import '../features/bakong/presentation/page/bakong_page.dart';
 import '../features/booking_history/presentation/page/booking_history_page.dart';
 import '../features/payment/presentation/page/payment_page.dart';
 
@@ -52,6 +55,21 @@ class BookingRoutes extends StatelessWidget {
                   bookingId: settings.arguments is Map
                       ? (settings.arguments as Map)['bookingId']
                       : 0,
+                ),
+              );
+            }
+          case MyRoute.bakong:
+            {
+              return GetPageRoute(
+                binding: BakongBinding(),
+                page: () => MainPageWrapper(
+                  child: BakongPage(
+                    bookingId: settings.arguments is Map
+                        ? (settings.arguments as Map)['bookingId']
+                        : 0,
+                    navId: MyNavIDs.booking,
+                  ),
+                  isShowBottomNavBar: false,
                 ),
               );
             }

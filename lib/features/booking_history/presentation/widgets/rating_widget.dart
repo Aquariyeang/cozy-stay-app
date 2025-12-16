@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:cozy_stay/core/widgets/dialogs/error_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
@@ -23,7 +24,10 @@ class RatingWidget extends StatelessWidget {
       },
       child: MyRoundedContainer(
         padding: PaddingCustom.smPadding,
-        color: MyColor.lynxWhite,
+        color: context.adaptive(
+          light: MyColor.lynxWhite,
+          dark: Color(0xff2f3542).withValues(alpha: 0.7),
+        ),
         radius: RadiusCustom.smRadius,
         child: Row(
           mainAxisSize: MainAxisSize.min,

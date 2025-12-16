@@ -74,7 +74,7 @@ class MyInputDecorationTheme {
     ), // Scaled font size
     errorStyle: const TextStyle().copyWith(fontStyle: FontStyle.normal),
     floatingLabelStyle: const TextStyle().copyWith(
-      color: Colors.black.withOpacity(0.8),
+      color: MyColor.blueBerrySoda.withOpacity(0.8),
     ),
     border: const OutlineInputBorder().copyWith(
       borderRadius: BorderRadius.circular(

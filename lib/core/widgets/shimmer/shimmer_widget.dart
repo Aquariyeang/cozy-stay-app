@@ -23,7 +23,7 @@ class ShimmerWidget extends StatelessWidget {
       baseColor: context.adaptive(light: MyColor.cloud, dark: MyColor.dark4),
       highlightColor: context.adaptive(
         light: MyColor.cloud,
-        dark: MyColor.dark4,
+        dark:Color(0xff353b48),
       ),
       child: Container(
         width: width,

@@ -45,7 +45,12 @@ class OutlineButtonTile extends StatelessWidget {
           icon,
           Text(
             buttonTitle,
-            style: style ?? context.txt.bodyMedium!.apply(color: buttonColor),
+            style:
+                style ??
+                context.txt.bodyMedium!.apply(
+                  color: buttonColor,
+                  fontSizeDelta: 1,
+                ),
           ),
         ],
       ),

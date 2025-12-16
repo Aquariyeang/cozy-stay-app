@@ -8,6 +8,8 @@ enum PictureType { PRIMARY, SECONDARY, GENERAL }
 
 enum PaymentMethod { ABA, ACLEDA, PAYPAL }
 
+enum PaymentStatus { idle, verifying, success, failed }
+
 enum BookingStatus { PENDING, COMPLETE, CANCELLED }
 
 BookingStatus stringToBookingStatus(String status) {

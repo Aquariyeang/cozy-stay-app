@@ -123,7 +123,7 @@ class MyTextTheme {
     bodySmall: TextStyle(
       fontSize: 12.scaleFont(context),
       fontWeight: FontWeight.w500,
-      color: MyColor.black.withOpacity(0.5),
+      color: MyColor.white.withOpacity(0.5),
     ),
 
     // Label

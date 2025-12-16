@@ -35,7 +35,12 @@ class PrimaryOutlineButton extends StatelessWidget {
       onPressed: onPressed,
       child: Text(
         buttonTitle,
-        style: style ?? context.txt.bodyMedium!.apply(color: buttonColor),
+        style:
+            style ??
+            context.txt.bodyMedium!.apply(
+              color: buttonColor,
+              fontWeightDelta: 1,
+            ),
       ),
     );
   }

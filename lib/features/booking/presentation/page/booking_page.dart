@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cozy_stay/core/utils/constants/lottie.dart';
 import 'package:cozy_stay/core/utils/controllers/bottom_nav_bar_controller.dart';
+import 'package:cozy_stay/core/widgets/scaffold/body_scaffold.dart';
 import 'package:cozy_stay/features/booking/presentation/widgets/booking_info.dart';
 import 'package:cozy_stay/features/booking/presentation/widgets/checkin_checkout_picker.dart';
 import 'package:cozy_stay/features/booking/presentation/widgets/header_section.dart';

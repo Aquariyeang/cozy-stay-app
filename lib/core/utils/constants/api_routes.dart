@@ -18,4 +18,6 @@ class ApiRoute {
   static String createPayment(int bookingId) => "/paypal/create/${bookingId}";
   static String checkingPaymentStatus(int bookingId) =>
       "/paypal/checking-payment-status/${bookingId}";
+  static String checkout(int bookingId) => "/checkout/${bookingId}";
+  static String verifyTransaction(int bookingId) => "/verify/${bookingId}";
 }

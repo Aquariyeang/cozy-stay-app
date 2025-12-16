@@ -28,7 +28,9 @@ class PrimaryButton extends StatelessWidget {
       onPressed: onPressed,
       child: Text(
         buttonTitle,
-        style: style ?? context.txt.bodyMedium!.apply(color: color),
+        style:
+            style ??
+            context.txt.bodyMedium!.apply(color: color, fontWeightDelta: 1),
       ),
       style: ElevatedButton.styleFrom(
         padding: padding,

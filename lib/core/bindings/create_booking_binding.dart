@@ -17,6 +17,7 @@ class CreateBookingBinding extends Bindings {
           ),
         ),
       ),
+      fenix: true,
     );
   }
 }

@@ -22,7 +22,7 @@ class SocialButton extends StatelessWidget {
       child: Container(
         padding: PaddingCustom.lgPadding,
         decoration: BoxDecoration(
-          color: MyColor.lynxWhite,
+          color: MyColor.lynxWhiteAndDark4(context),
           borderRadius: BorderRadius.circular(RadiusCustom.mdRadius),
         ),
         child: Row(

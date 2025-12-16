@@ -38,7 +38,7 @@ class LanguageTile extends StatelessWidget {
                 ? MyColor.blueBerrySoda.withOpacity(0.3)
                 : MyColor.primary,
           ),
-          borderRadius: BorderRadius.circular(RadiusCustom.mdRadius),
+          borderRadius: BorderRadius.circular(RadiusCustom.lgRadius),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

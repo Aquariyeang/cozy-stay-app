@@ -5,10 +5,16 @@ import 'package:lottie/lottie.dart';
 
 import '../../utils/constants/app_dimensions.dart';
 import '../../utils/constants/colors.dart';
+import '../../utils/extensions/color_theme_ext.dart';
 
 class LoadingPage extends StatelessWidget {
   final Color color;
-  const LoadingPage({super.key, this.color = MyColor.primary});
+  LoadingPage({
+    super.key,
+    this.color = MyColor.primary,
+    this.lottieAnimation = LottieAsset.loading,
+  });
+  String lottieAnimation;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +26,7 @@ class LoadingPage extends StatelessWidget {
           child: Container(
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
-            color: Colors.black12.withValues(alpha: 0.1),
+            color: MyColor.black.withValues(alpha: 0.3),
           ),
         ),
         // CircleProgress()
@@ -36,10 +42,13 @@ class LoadingPage extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: Container(
-                        color: Colors.white,
+                        color: context.adaptive(
+                          light: MyColor.lynxWhite,
+                          dark: MyColor.dark4,
+                        ),
                         child: Padding(
                           padding: const EdgeInsets.all(20),
-                          child: LottieBuilder.asset(LottieAsset.laoder),
+                          child: LottieBuilder.asset(lottieAnimation),
                         ),
                       ),
                     ),

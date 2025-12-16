@@ -24,7 +24,7 @@ class ProvinceController extends GetxController {
   Future<void> fetchAllProvince() async {
     isLoading(true);
 
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(Duration(seconds: 7));
     final result = await useCase.getProvincesList(page: 1);
 
     page = 1;

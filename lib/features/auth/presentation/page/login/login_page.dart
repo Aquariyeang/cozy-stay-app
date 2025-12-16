@@ -1,10 +1,12 @@
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:cozy_stay/core/utils/constants/images.dart';
+import 'package:cozy_stay/core/utils/constants/lottie.dart';
 import 'package:cozy_stay/core/utils/constants/shadow.dart';
 import 'package:cozy_stay/core/utils/extensions/text_theme_ext.dart';
 import 'package:cozy_stay/core/utils/helpers/helper_functions.dart';
 import 'package:cozy_stay/core/utils/helpers/validators.dart';
+import 'package:cozy_stay/core/utils/localize/local_key.dart';
 import 'package:cozy_stay/core/widgets/appbars/tool_bar_content_widget.dart';
 import 'package:cozy_stay/core/widgets/button/primary_button.dart';
 import 'package:cozy_stay/core/widgets/icons/svg_icon.dart';
@@ -13,7 +15,9 @@ import 'package:cozy_stay/core/widgets/spacing/spacing.dart';
 import 'package:cozy_stay/core/widgets/text/heading_title.dart';
 import 'package:cozy_stay/core/widgets/text_field/auth_text_form_field.dart';
 import 'package:cozy_stay/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:cozy_stay/features/auth/presentation/widgets/action_button.dart';
 import 'package:cozy_stay/features/auth/presentation/widgets/auth_app_bar.dart';
+import 'package:cozy_stay/features/auth/presentation/widgets/redirect_text.dart';
 import 'package:cozy_stay/features/auth/presentation/widgets/social_button.dart';
 import 'package:cozy_stay/features/auth/presentation/widgets/social_login.dart';
 import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
@@ -33,8 +37,8 @@ class LoginPage extends StatelessWidget {
   final authController = Get.find<AuthController>();
 
   void onLogin() {
-    Get.find<LoadingController>().showLoading();
     if (_formKey.currentState!.validate()) {
+      Get.find<LoadingController>().showLoading();
       authController.sendOtpLogin(userData: authController.userData).then((
         value,
       ) {
@@ -96,36 +100,15 @@ class LoginPage extends StatelessWidget {
                               ),
                             ),
                             SpaceY(),
-                            Container(
-                              width: double.infinity,
-                              child: PrimaryButton(
-                                buttonTitle: "Login",
-                                onPressed: authController.isLoading.value
-                                    ? null
-                                    : () {
-                                        onLogin();
-                                      },
-                              ),
+                            AuthActionButton(
+                              authController: authController,
+                              action: onLogin,
+                              title: AppLocalKey.login.tr,
                             ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "Haven't have account yet ? ",
-                                  style: context.txt.bodyMedium,
-                                ),
-                                TextButton(
-                                  onPressed: () {
-                                    Get.offAndToNamed(MyRoute.register);
-                                  },
-                                  child: Text(
-                                    "Register Now",
-                                    style: context.txt.bodyLarge!.apply(
-                                      color: MyColor.primary,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                            AuthRedirectText(
+                              questionText: "Haven't Have Account Yet ?",
+                              actionText: "Register",
+                              onTap: () {},
                             ),
                             SocialLogin(),
                           ],

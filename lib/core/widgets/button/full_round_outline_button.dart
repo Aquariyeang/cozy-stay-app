@@ -27,7 +27,9 @@ class FullRoundOutlineButton extends StatelessWidget {
       onPressed: onPressed,
       child: Text(
         buttonTitle,
-        style: style ?? context.txt.bodyMedium!.apply(color: color),
+        style:
+            style ??
+            context.txt.bodyMedium!.apply(color: color, fontWeightDelta: 1),
       ),
     );
   }

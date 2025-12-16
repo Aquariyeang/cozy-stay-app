@@ -1,3 +1,4 @@
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -27,13 +28,19 @@ class AuthTextFormField extends StatelessWidget {
       decoration: InputDecoration(
         prefixIcon: Padding(
           padding: PaddingCustom.lgPadding,
-          child: MySvgIcon(assetIcon: prefix),
+          child: MySvgIcon(
+            assetIcon: prefix,
+            color: MyColor.iconColor1(context),
+          ),
         ),
         suffixIcon: suffixIcon,
         labelText: labelText,
         filled: true,
         enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
-        fillColor: MyColor.lynxWhite,
+        fillColor: context.adaptive(
+          light: MyColor.lynxWhite,
+          dark: MyColor.dark4,
+        ),
       ),
       validator: validator,
     );

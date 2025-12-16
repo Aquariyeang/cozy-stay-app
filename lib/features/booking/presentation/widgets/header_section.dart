@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 
+import '../../../../core/utils/constants/colors.dart';
+import '../../../../core/utils/extensions/color_theme_ext.dart';
 import '../../../../core/utils/extensions/text_theme_ext.dart';
 
 class BookingDetailHeader extends StatelessWidget {
@@ -21,7 +23,14 @@ class BookingDetailHeader extends StatelessWidget {
           onPressed: () {
             Get.back();
           },
-          icon: MySvgIcon(assetIcon: IconAsset.cancel, size: IconSize.small),
+          icon: MySvgIcon(
+            assetIcon: IconAsset.cancel,
+            size: IconSize.small,
+            color: context.adaptive(
+              light: MyColor.mazarineBlue,
+              dark: MyColor.blueBerrySoda,
+            ),
+          ),
         ),
       ],
     );

@@ -9,7 +9,11 @@ import '../../utils/constants/colors.dart';
 import '../../utils/extensions/text_theme_ext.dart';
 import '../spacing/spacing.dart';
 
-showPaymentSuccessDialog(BuildContext context, String message) => showDialog(
+showPaymentSuccessDialog(
+  BuildContext context,
+  String message, {
+  required void Function()? onPressed,
+}) => showDialog(
   barrierDismissible: false,
   context: context,
   builder: (context) {
@@ -51,9 +55,7 @@ showPaymentSuccessDialog(BuildContext context, String message) => showDialog(
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: MyColor.green),
-              onPressed: () {
-                Get.back();
-              },
+              onPressed: onPressed,
               child: Text(
                 "Okay",
                 style: context.txt.bodyMedium!.apply(

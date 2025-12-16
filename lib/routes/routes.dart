@@ -17,4 +17,5 @@ class MyRoute {
   static const String roomTypeDetail = "/room-type-detail";
   static const String payment = "/payment";
   static const String paypal = "/paypal";
+  static const String bakong = "/bakong";
 }

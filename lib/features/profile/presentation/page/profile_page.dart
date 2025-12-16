@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:cozy_stay/core/utils/constants/enum.dart';
@@ -10,6 +12,7 @@ import 'package:cozy_stay/core/widgets/button/outline_button_tile.dart';
 import 'package:cozy_stay/core/widgets/button/primary_button.dart';
 import 'package:cozy_stay/core/widgets/curve_edge/curve_image.dart';
 import 'package:cozy_stay/core/widgets/icons/svg_icon.dart';
+import 'package:cozy_stay/core/widgets/images/rounded_image.dart';
 import 'package:cozy_stay/core/widgets/templates/primary_layout.dart';
 import 'package:cozy_stay/features/profile/presentation/controllers/language_controller.dart';
 import 'package:cozy_stay/features/profile/presentation/controllers/profile_controller.dart';
@@ -69,25 +72,24 @@ class ProfilePage extends StatelessWidget {
                     );
                   },
                 ),
-                Obx(() {
-                  final isDark = themeController.isDarkMode.value;
-                  return SettingMenuItem(
-                    assetIcon: isDark
-                        ? IconAsset.darkMode
-                        : IconAsset.lightMode,
-                    title: isDark
-                        ? AppLocalKey.dark_mode.tr
-                        : AppLocalKey.light_mode.tr,
-                    showArrow: false,
-                    action: Switch(
-                      activeThumbColor: MyColor.primary,
-                      value: isDark,
-                      onChanged: (value) {
-                        themeController.themeToggle();
-                      },
-                    ),
-                  );
-                }),
+                SettingMenuItem(
+                  assetIcon: context.isDarkMode
+                      ? IconAsset.darkMode
+                      : IconAsset.lightMode,
+                  title: context.isDarkMode
+                      ? AppLocalKey.dark_mode.tr
+                      : AppLocalKey.light_mode.tr,
+                  showArrow: false,
+                  action: Switch(
+                    inactiveTrackColor: Colors.transparent,
+                    inactiveThumbColor: MyColor.primary,
+                    activeThumbColor: MyColor.blueBerrySoda,
+                    value: context.isDarkMode,
+                    onChanged: (value) {
+                      themeController.themeToggle();
+                    },
+                  ),
+                ),
                 SettingMenuItem(
                   assetIcon: IconAsset.changePassword,
                   title: AppLocalKey.change_password.tr,

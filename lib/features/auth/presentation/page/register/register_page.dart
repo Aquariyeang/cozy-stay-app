@@ -20,6 +20,8 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 
+import '../../widgets/action_button.dart';
+
 class RegisterPage extends StatelessWidget {
   RegisterPage({super.key});
 
@@ -73,16 +75,10 @@ class RegisterPage extends StatelessWidget {
                           ),
                         ),
                         SpaceY(),
-                        Container(
-                          width: double.infinity,
-                          child: PrimaryButton(
-                            onPressed: authController.isLoading.value
-                                ? null
-                                : () {
-                                    onRegister();
-                                  },
-                            buttonTitle: "Register",
-                          ),
+                        AuthActionButton(
+                          authController: authController,
+                          action: onRegister,
+                          title: "Login",
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,

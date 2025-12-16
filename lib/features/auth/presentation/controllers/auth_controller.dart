@@ -26,25 +26,17 @@ class AuthController extends GetxController {
     image: '',
   );
 
-  void showLoading() {
-    DialogHelper.showLoadingDialog(Get.overlayContext!);
-  }
-
-  void hideLoading() {
-    Get.back();
-  }
-
   // REGISTER
   Future<void> register({required AuthUserEntity userData}) async {
     try {
       isLoading(true);
-      showLoading();
+      DialogHelper.showLoadingDialog(Get.overlayContext!);
       final response = await _authUseCase.register(userData: userData);
       AuthService.to.login(response.accessToken);
     } catch (e) {
       showErrorDialog(Get.overlayContext!, e.toString());
     } finally {
-      hideLoading();
+      Get.back();
       isLoading(false);
     }
   }
@@ -54,11 +46,12 @@ class AuthController extends GetxController {
   // -------------------------------
   Future<void> logout() async {
     try {
-      showLoading();
+      DialogHelper.showLoadingDialog(Get.overlayContext!);
+      await Future.delayed(Duration(seconds: 3));
       await _authUseCase.logout();
       AuthService.to.logout();
     } finally {
-      hideLoading();
+      Get.back();
     }
   }
 

@@ -21,7 +21,7 @@ class LanguageBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: PaddingCustom.mdPadding,
+      padding: PaddingCustom.xxlPadding,
       width: double.infinity,
       decoration: BoxDecoration(
         color: Theme.of(context).scaffoldBackgroundColor,
@@ -31,7 +31,7 @@ class LanguageBottomSheet extends StatelessWidget {
         ),
       ),
       child: Column(
-        spacing: CustomSpacing.mediumSpacing,
+        spacing: CustomSpacing.largeSpacing,
         children: [
           Obx(() {
             final selectedIndex = languageController.selectedIndex.value;

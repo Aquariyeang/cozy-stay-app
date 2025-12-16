@@ -5,6 +5,7 @@ import 'package:cozy_stay/core/utils/extensions/text_theme_ext.dart';
 import 'package:cozy_stay/core/widgets/button/primary_button.dart';
 import 'package:cozy_stay/core/widgets/containers/rounded_container.dart';
 import 'package:cozy_stay/core/widgets/placeholders/empty_widget.dart';
+import 'package:cozy_stay/core/widgets/scaffold/body_scaffold.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,28 +33,22 @@ class BookingHistoryPage extends StatelessWidget {
       final isLoading = bookingHistoryController.isLoading.value;
       return DefaultTabController(
         length: 3,
-        child: Scaffold(
+        child: BodyScaffold(
           appBar: MyBookingTabBar(),
-          body: AuthService.to.isAuth
+          child: AuthService.to.isAuth
               ? Padding(
                   padding: EdgeInsets.only(
                     top: MyCalculator.getScreenHeight(4),
                   ),
-                  child: TabBarView(
-                    children: [
-                      isLoading
-                          ? Center(child: CircularProgressIndicator())
-                          : ListCompletedBookingsScreen(),
-
-                      isLoading
-                          ? Center(child: CircularProgressIndicator())
-                          : ListPendingBookingsScreen(),
-
-                      isLoading
-                          ? Center(child: CircularProgressIndicator())
-                          : ListCanceledBookingsScreen(),
-                    ],
-                  ),
+                  child: isLoading
+                      ? Center(child: CircularProgressIndicator())
+                      : TabBarView(
+                          children: [
+                            ListCompletedBookingsScreen(),
+                            ListPendingBookingsScreen(),
+                            ListCanceledBookingsScreen(),
+                          ],
+                        ),
                 )
               : EmptyWidget(),
         ),

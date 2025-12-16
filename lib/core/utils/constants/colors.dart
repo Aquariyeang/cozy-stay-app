@@ -1,5 +1,9 @@
 import 'dart:ui';
 
+import 'package:flutter/cupertino.dart';
+
+import '../extensions/color_theme_ext.dart';
+
 class MyColor {
   MyColor._();
   static const Color primary = Color(0xff958270);
@@ -25,4 +29,11 @@ class MyColor {
 
   //------------------Stroke Colors-------------------------//
   static Color blueBerryStroke = Color(0xff7F8FA6).withOpacity(0.3);
+  //--------------------
+  static Color iconColor1(BuildContext context) => context.adaptive(
+    light: MyColor.mazarineBlue,
+    dark: MyColor.blueBerrySoda,
+  );
+  static Color lynxWhiteAndDark4(BuildContext context) =>
+      context.adaptive(light: MyColor.lynxWhite, dark: MyColor.dark4);
 }

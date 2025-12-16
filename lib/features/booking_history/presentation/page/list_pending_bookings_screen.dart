@@ -19,7 +19,9 @@ class ListPendingBookingsScreen extends StatelessWidget {
         return Center(child: Text('No pending bookings.'));
       }
       return Container(
-        decoration: BoxDecoration(color: MyColor.white),
+        decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
+        ),
         child: ListView.builder(
           itemCount: item.length,
           itemBuilder: (context, index) {

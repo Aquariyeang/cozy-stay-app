@@ -22,6 +22,8 @@ class MyApp extends StatelessWidget {
         print("Width: ${ScreenUtil().screenWidth}");
         print("Height: ${ScreenUtil().screenHeight}");
         return GetMaterialApp(
+          defaultTransition: Transition.cupertino,
+          transitionDuration: Duration(milliseconds: 300),
           translations: AppTranslation(),
           locale: Language.getLocale(),
           fallbackLocale: const Locale('en', 'US'),

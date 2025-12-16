@@ -15,7 +15,7 @@ class MyCurveImage extends StatelessWidget {
     required this.imageType,
     this.backgroundColor,
     this.margin,
-    this.fit,
+    this.fit = BoxFit.cover,
     this.border,
     this.applyImageRadius = true,
     this.borderRadius = 0,

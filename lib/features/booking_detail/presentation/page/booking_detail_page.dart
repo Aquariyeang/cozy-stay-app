@@ -3,6 +3,8 @@ import 'package:cozy_stay/core/utils/constants/colors.dart';
 import 'package:cozy_stay/core/utils/constants/enum.dart';
 import 'package:cozy_stay/core/utils/constants/images.dart';
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
+import 'package:cozy_stay/core/utils/constants/shadow.dart';
+import 'package:cozy_stay/core/utils/extensions/color_theme_ext.dart';
 import 'package:cozy_stay/core/widgets/button/primary_button.dart';
 import 'package:cozy_stay/core/widgets/containers/rounded_container.dart';
 import 'package:cozy_stay/core/widgets/images/rounded_image.dart';
@@ -70,7 +72,8 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
 
                 return MyRoundedContainer(
                   margin: EdgeInsets.symmetric(horizontal: 10),
-                  color: MyColor.white,
+                  color: context.card,
+                  boxShadow: context.isDarkMode ? null : MyShadow.cardShadow,
                   child: Padding(
                     padding: PaddingCustom.xsPadding,
                     child: Column(

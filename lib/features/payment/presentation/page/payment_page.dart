@@ -1,6 +1,7 @@
 import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:cozy_stay/core/utils/constants/enum.dart';
 import 'package:cozy_stay/core/utils/constants/images.dart';
+import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:cozy_stay/core/widgets/button/primary_button.dart';
 import 'package:cozy_stay/core/widgets/curve_edge/curve_image.dart';
 import 'package:cozy_stay/core/widgets/dialogs/success_dialog.dart';
@@ -67,7 +68,13 @@ class PaymentPage extends StatelessWidget {
         }
         if (paymentController.paymentStatus.value.success) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            showPaymentSuccessDialog(context, "Payment Successful!");
+            showPaymentSuccessDialog(
+              context,
+              "Payment Successful!",
+              onPressed: () {
+                Get.back();
+              },
+            );
           });
         }
         return SingleChildScrollView(
@@ -126,6 +133,12 @@ class PaymentPage extends StatelessWidget {
                           builder: (context) =>
                               PaypalScreen(bookingId: bookingId),
                         ),
+                      );
+                    } else if (paymentMethod == PaymentMethod.ABA) {
+                      Get.toNamed(
+                        MyRoute.bakong,
+                        id: navId,
+                        arguments: {'bookingId': bookingId},
                       );
                     }
                   },

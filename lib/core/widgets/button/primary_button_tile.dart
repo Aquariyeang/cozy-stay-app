@@ -33,7 +33,9 @@ class PrimaryButtonTile extends StatelessWidget {
           icon,
           Text(
             buttonTitle,
-            style: style ?? context.txt.bodyMedium!.apply(color: color),
+            style:
+                style ??
+                context.txt.bodyMedium!.apply(color: color, fontWeightDelta: 1),
           ),
         ],
       ),

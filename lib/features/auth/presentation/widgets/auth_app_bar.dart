@@ -17,8 +17,13 @@ class AuthAppBar extends StatelessWidget {
       padding: PaddingCustom.smPadding,
       height: 90.scale(context),
       decoration: BoxDecoration(
-        color: MyColor.white,
-        border: Border(bottom: BorderSide(color: MyColor.cloud, width: 1)),
+        color: Theme.of(context).scaffoldBackgroundColor,
+        border: Border(
+          bottom: BorderSide(
+            color: MyColor.lynxWhiteAndDark4(context),
+            width: 1,
+          ),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,

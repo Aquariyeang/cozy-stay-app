@@ -71,22 +71,17 @@ class DialogHelper {
     return showDialog(
       barrierDismissible: false,
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: MyColor.lynxWhite,
-        contentPadding: EdgeInsets.zero,
-        content: SizedBox(
-          width: 130,
-          height: 130,
-          child: ClipRRect(
+      builder: (_) => Dialog(
+        constraints: BoxConstraints(maxWidth: 130, maxHeight: 130),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        child: Container(
+          decoration: BoxDecoration(
+            color: MyColor.lynxWhite,
             borderRadius: BorderRadius.circular(8),
-            child: Container(
-              color: Colors.white,
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: LottieBuilder.asset(LottieAsset.laoder),
-              ),
-            ),
           ),
+          padding: const EdgeInsets.all(20),
+          child: LottieBuilder.asset(LottieAsset.loading),
         ),
       ),
     );

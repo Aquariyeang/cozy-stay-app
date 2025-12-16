@@ -1,5 +1,6 @@
 import 'package:cozy_stay/core/utils/constants/navigation_id.dart';
 import 'package:cozy_stay/core/utils/controllers/bottom_nav_bar_controller.dart';
+import 'package:cozy_stay/core/utils/controllers/loading_controller.dart';
 import 'package:cozy_stay/core/utils/network/auth_service.dart';
 import 'package:cozy_stay/features/booking_history/presentation/controllers/booking_history_controller.dart';
 import 'package:dio/dio.dart';
@@ -96,9 +97,9 @@ class ActionButton extends StatelessWidget {
     Get.back();
     DialogHelper.hideLoading();
     //Show Confirm Dialog
-    DialogHelper.showLoadingDialog(context);
+    Get.find<LoadingController>().showLoading();
     await Future.delayed(Duration(seconds: 4));
-    DialogHelper.hideLoading();
+    Get.find<LoadingController>().hideLoading();
     //Create Booking Controller
     await createBookingController.createBooking(bookingData: bookingData);
     // Go to Payment Page

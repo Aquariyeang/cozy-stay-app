@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cozy_stay/core/utils/constants/app_dimensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,6 @@ class ProvinceCard extends StatelessWidget {
   String imageUrl;
   String provinceName;
   void Function()? onTap;
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -24,11 +24,16 @@ class ProvinceCard extends StatelessWidget {
       child: Stack(
         children: [
           //-----------------Province Image-----------------//
-          CachedNetworkImage(
-            imageUrl: imageUrl,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: 200.scale(context),
+          ClipRRect(
+            borderRadius: BorderRadiusGeometry.circular(RadiusCustom.lgRadius),
+            child: AspectRatio(
+              aspectRatio: 1 / 1.22,
+              child: CachedNetworkImage(
+                imageUrl: imageUrl,
+                fit: BoxFit.cover,
+                width: double.infinity,
+              ),
+            ),
           ),
           Positioned(
             right: 0,
@@ -39,7 +44,11 @@ class ProvinceCard extends StatelessWidget {
               height: 40.scale(context),
               decoration: BoxDecoration(
                 color: MyColor.black.withOpacity(0.6),
-                borderRadius: BorderRadius.only(topRight: Radius.circular(50)),
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(50),
+                  bottomLeft: Radius.circular(RadiusCustom.lgRadius),
+                  bottomRight: Radius.circular(RadiusCustom.lgRadius),
+                ),
               ),
               child: Stack(
                 children: [

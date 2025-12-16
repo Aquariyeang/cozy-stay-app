@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../utils/constants/colors.dart';
+import '../../utils/constants/lottie.dart';
 import '../../utils/controllers/loading_controller.dart';
 import 'loading_page.dart';
 
@@ -18,16 +19,22 @@ class BodyScaffold extends StatelessWidget {
     this.bottomNavigationBar = const SizedBox.shrink(),
     this.endDrawer = const SizedBox.shrink(),
     this.onEndDrawerChanged,
+    this.lottieAnimation = LottieAsset.loading,
+    this.appBar,
   });
 
   final loading = Get.find<LoadingController>();
+  String lottieAnimation;
+  PreferredSizeWidget? appBar;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
+        appBar: appBar,
         resizeToAvoidBottomInset: true,
+        extendBodyBehindAppBar: true,
         body: Stack(
           children: [
             ///Main content
@@ -43,7 +50,10 @@ class BodyScaffold extends StatelessWidget {
             ///Blur background with loading indicator
             Obx(() {
               return loading.isLoading.value
-                  ? LoadingPage(color: MyColor.primary)
+                  ? LoadingPage(
+                      color: MyColor.primary,
+                      lottieAnimation: lottieAnimation,
+                    )
                   : SizedBox.shrink();
             }),
           ],

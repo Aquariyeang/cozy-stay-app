@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import '../../../../core/utils/constants/app_dimensions.dart';
 import '../../../../core/utils/constants/colors.dart';
 import '../../../../core/utils/constants/images.dart';
+import '../../../../core/utils/extensions/color_theme_ext.dart';
 import '../../../../core/utils/extensions/size_ext.dart';
 import '../../../../core/utils/helpers/formatter.dart';
 import '../../../../core/widgets/containers/rounded_container.dart';
@@ -35,12 +36,15 @@ class HistoryCardInfo extends StatelessWidget {
             MySvgIcon(
               assetIcon: IconAsset.ticket,
               size: IconSize.small.scale(context),
+              color: MyColor.iconColor1(context),
             ),
             SpaceX(),
-            Text(
-              "${booking.bookingCode}",
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            Expanded(
+              child: Text(
+                "${booking.bookingCode}",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -49,6 +53,7 @@ class HistoryCardInfo extends StatelessWidget {
             MySvgIcon(
               assetIcon: IconAsset.calendar,
               size: IconSize.small.scale(context),
+              color: MyColor.iconColor1(context),
             ),
             SpaceX(),
             Text("${Formatter.formatDate(booking.checkinDate)}"),
